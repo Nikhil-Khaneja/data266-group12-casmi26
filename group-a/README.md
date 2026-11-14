@@ -22,6 +22,7 @@ Taken from the Kaggle submissions API (`submittedBy`):
 | Date (UTC) | Member | Description | Public LB |
 |------------|--------|-------------|-----------|
 | 2026-11-13 | charveesaraiya | trial model (library search) | 0.126 |
+| 2026-11-14 | charveesaraiya | library + analog + formula isomers | 0.088 |
 
 ## Data
 
