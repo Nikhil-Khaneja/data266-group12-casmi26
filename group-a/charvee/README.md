@@ -20,6 +20,7 @@ was attached to.
 | 03 | `03_public_stack_reproduction` | 2026-11-22 12:09 | 0.500 | Reproduced the public multi-stage stack |
 | 04 | `04_stack_aprior_v2_e180x` | 2026-11-22 13:47 | **0.501** | APRIOR v2 + lossless finishing + E180X demotion |
 | 05 | `05_e180x_nnet_anchors10` | 2026-11-22 20:23 | 0.501 | Ablation: network anchors 5 → 10 (no change) |
+| 06 | `06_e180x_tierb_off` | 2026-11-22 21:58 | 0.501 | Ablation: E180X tier B off (no change) |
 
 ## Architecture
 
@@ -84,6 +85,8 @@ unchanged.
 - **04 (best so far, 0.501).** We took the public 0.500 APRIOR-v2 + finishing notebook and appended the E180X
   synthetic-library demotion from a different public notebook (goodpjw2008, LB 0.498). It moved the score from 0.500 to
   0.501.
+- **05, 06.** One-change-at-a-time ablations. Both scored 0.501, so the network anchor count and the E180X
+  tier B do not change the public score.
 
 ## Credits
 
