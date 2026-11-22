@@ -18,6 +18,7 @@ was attached to.
 | 01 | `01_library_search_baseline` | 2026-11-13 07:21 | 0.126 | Own spectral-library search baseline |
 | 02 | `02_library_analog_formula` | 2026-11-14 22:48 | 0.088 | Own v2: neutral-mass windows, analogs, formula isomers |
 | 03 | `03_public_stack_reproduction` | 2026-11-22 12:09 | 0.500 | Reproduced the public multi-stage stack |
+| 04 | `04_stack_aprior_v2_e180x` | 2026-11-22 13:47 | **0.501** | APRIOR v2 + lossless finishing + E180X demotion |
 
 ## Architecture
 
@@ -76,6 +77,12 @@ unchanged.
 12. E180X                moves synthetic-library (enveda-180) structures that are not natural products
                          to the end of each list: the hidden test comes from biological extracts
 ```
+
+### What we contributed
+
+- **04 (best so far, 0.501).** We took the public 0.500 APRIOR-v2 + finishing notebook and appended the E180X
+  synthetic-library demotion from a different public notebook (goodpjw2008, LB 0.498). It moved the score from 0.500 to
+  0.501.
 
 ## Credits
 
