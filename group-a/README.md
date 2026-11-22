@@ -23,6 +23,14 @@ Taken from the Kaggle submissions API (`submittedBy`):
 |------------|--------|-------------|-----------|
 | 2026-11-13 | charveesaraiya | trial model (library search) | 0.126 |
 | 2026-11-14 | charveesaraiya | library + analog + formula isomers | 0.088 |
+| 2026-11-15 | yashashreesshinde | Notebook notebook83f22bfe92, Version 3 | error |
+| 2026-11-15 | yashashreesshinde | Model Run, Version 4 | error |
+| 2026-11-15 | yashashreesshinde | Version 1 | 0.199 |
+| 2026-11-16 | yashashreesshinde | ModelRun, Version 1 | 0.170 |
+| 2026-11-22 | charveesaraiya | public stack reproduction | 0.500 |
+| 2026-11-22 | charveesaraiya | stack + APRIOR v2 + E180X | **0.501** |
+| 2026-11-22 | charveesaraiya | + network anchors 5→10 | 0.501 |
+| 2026-11-22 | charveesaraiya | E180X tier B off | 0.501 |
 
 ## Data
 

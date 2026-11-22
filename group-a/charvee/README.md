@@ -7,7 +7,9 @@ Team: `GROUP_PROGRAMMING_12_a` · Kaggle user: `charveesaraiya`
 submit up to 25 candidate structures (SMILES), ranked. The metric rewards putting the true structure (matched on the
 InChIKey first block) as high in the list as possible.
 
-This folder contains only the submissions made from this account. Each sub-folder is one Kaggle submission and holds the exact notebook that was submitted.
+This folder contains only the submissions made from this account. Each sub-folder is one Kaggle submission. It holds the
+exact notebook that was submitted and, for the GPU pipelines, the `kernel-metadata.json` that lists the Kaggle datasets it
+was attached to.
 
 ## Submission log
 
@@ -15,10 +17,15 @@ This folder contains only the submissions made from this account. Each sub-folde
 |---|--------|--------------------------|-----------|--------------|
 | 01 | `01_library_search_baseline` | 2026-11-13 07:21 | 0.126 | Own spectral-library search baseline |
 | 02 | `02_library_analog_formula` | 2026-11-14 22:48 | 0.088 | Own v2: neutral-mass windows, analogs, formula isomers |
+| 03 | `03_public_stack_reproduction` | 2026-11-22 12:09 | 0.500 | Reproduced the public multi-stage stack |
 
 ## Architecture
 
-### Spectral library search
+The work went through two designs. The first was our own CPU library-search model (01–02). The second was a multi-stage
+GPU re-ranking pipeline (03–08), built on the public competition stack. On top of it we tested combinations of stages that
+no public notebook had combined.
+
+### Design 1: spectral library search (01, 02)
 
 ```
 test.parquet ──► precursor / neutral-mass filter ──► candidate library spectra (train.parquet)
@@ -41,3 +48,51 @@ test.parquet ──► precursor / neutral-mass filter ──► candidate libra
   de-duplication.
 - **Lesson.** Pure library search tops out low (0.088–0.126). Most test structures are not in the training library, so
   this design needs a model that can rank structures it has never seen a spectrum for.
+
+### Design 2: multi-stage re-ranking pipeline (03–08)
+
+A GPU notebook (Kaggle T4, internet off, ≤ 9 h). A first stage builds a candidate list, and a chain of re-rankers then
+reorders it. Every later stage is *fail-closed*: if it errors or runs out of time, it keeps the file it received
+unchanged.
+
+```
+1. Candidate pool        competition library + natural-product tables (COCONUT/LOTUS/NPAtlas)
+                         + PubChem popularity prior
+2. Neural scoring        spectrum → fingerprint model (fold-safe FPNet, spectrum model v1)
+                         + learned candidate scorer trained on the competition data (scorer-train-v80)
+3. Physical check        MetFrag-lite fragment re-scorer: how much MS/MS intensity a candidate's
+                         ≤2-bond-cleavage fragments explain; decides rank 1 on the V2 order
+4. Mass rules            timsTOF mass prior + mass rank-1 rule + learned isomer re-ranker
+5. N-1c network          re-ranks with a molecular network built from the test set itself (similar
+                         spectra ⇒ similar structures), anchored on known training structures
+6. External libraries    dual-band rank-1 promotion from measured MS/MS libraries (MassBank, GNPS)
+7. P5 tail               recall expansion: generated candidates inserted on ranks 3–25 only
+8. FR 3-25               learned fragment re-ranker on ranks 3–25 (ranks 1–2 locked)
+9. APRIOR v2             adduct-pattern prior: which adducts a molecule was observed with
+10. UNIQ                 every test molecule is a different structure, so the same structure is not
+                         ranked high for two molecules
+11. Lossless finishing   removes guesses that can never score (unparseable, duplicate under the metric
+                         key, salts, mass-impossible) and refills the freed slots from earlier snapshots
+12. E180X                moves synthetic-library (enveda-180) structures that are not natural products
+                         to the end of each list: the hidden test comes from biological extracts
+```
+
+## Credits
+
+Design 2 reuses public Kaggle notebooks and datasets. The base pipeline and its stages come from notebooks by
+**omerfarukmerey**, **kozykappa**, **goodpjw2008**, **mathleteutd**, **ishankarnick**, **romanrozen**, **heliosli** and
+**busyaprime**. The models and datasets come from **sanpier**, **dmitriigluzdov**, **taeyangg4**, **samartalwar**,
+**popwenman**, **bgunshui** and **ishankarnick**. Each notebook's `kernel-metadata.json` lists the exact datasets it uses.
+
+## Running a notebook
+
+These are Kaggle code-competition notebooks. To run one, upload the folder with
+`kaggle kernels push -p <folder>`, after changing the `id` in `kernel-metadata.json` to your own user. Let the run
+finish, then submit with:
+
+```bash
+kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra -k <user>/<slug> -v <version> -f submission.csv
+```
+
+On a normal "Save & Run" the GPU notebooks only write a placeholder file. The full pipeline runs when Kaggle reruns
+the notebook on the hidden test set after it is submitted.
