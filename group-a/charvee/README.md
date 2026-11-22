@@ -19,6 +19,7 @@ was attached to.
 | 02 | `02_library_analog_formula` | 2026-11-14 22:48 | 0.088 | Own v2: neutral-mass windows, analogs, formula isomers |
 | 03 | `03_public_stack_reproduction` | 2026-11-22 12:09 | 0.500 | Reproduced the public multi-stage stack |
 | 04 | `04_stack_aprior_v2_e180x` | 2026-11-22 13:47 | **0.501** | APRIOR v2 + lossless finishing + E180X demotion |
+| 05 | `05_e180x_nnet_anchors10` | 2026-11-22 20:23 | 0.501 | Ablation: network anchors 5 → 10 (no change) |
 
 ## Architecture
 
