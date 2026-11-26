@@ -1,0 +1,6 @@
+{
+  "title": "casmi26 wheels",
+  "id": "khanejanikhil/casmi26-wheels",
+  "licenses": [{"name": "other"}],
+  "subtitle": "RDKit wheel (BSD) for offline installs in notebooks. No competition data."
+}

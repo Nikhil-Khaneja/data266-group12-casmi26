@@ -1,0 +1,15 @@
+# Kaggle Submission History
+
+Team limit: 5 submissions per day. PM records each one with a screenshot saved in `docs/screenshots/`.
+
+| # | Date | Experiment ID | File | Public score | Final candidate? | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | 2026-11-22 | PM-00 (sanity v1) | notebook casmi26-nk-sanity v1 | scoring error (incorrect format) | no | Submissions tab; CRLF line endings, ids from sample |
+| 2 | 2026-11-22 | UI-01 (unnamed run from the Kaggle editor, not by PM) | notebook run from the editor | none (scoring error) | no | ref 58709598 |
+| 3 | 2026-11-22 | PM-00b (sanity v2, mass-error order) | casmi26-nk-sanity v2 | 0.108 | no | ref 58713619 |
+| 4 | 2026-11-22 | NK-01 | casmi26-nk01-infer v1 | 0.126 | candidate | ref 58713995 |
+| 5 | 2026-11-25 | NK-04b x3 ensemble, train + COCONUT pool (w 0.3, b 0) | casmi26-nk03-infer v1 | 0.250 | candidate | ref 58878102; mode full; commit run took 14,924 s (COCONUT keys recomputed: 4 of 20,000 sampled differed); 0.199 gate waived once by Nikhil |
+| 6 | 2026-11-26 05:03 UTC | unknown (blank description; likely Manjot, owner to confirm and add an experiment-log row) | submission.csv | 0.137 | no | ref 58927680; not submitted by PM |
+
+**Baseline for the course (G.6 Part B): NK-01, public score 0.126.** The mass-error sanity (PM-00b, 0.108) is the floor. Library-search baseline from the proposal is postponed (needs a decision on external data and the placeholder-test overlap).
+Screenshots of the two scoring errors are in the chat history; save new ones to `docs/screenshots/`.

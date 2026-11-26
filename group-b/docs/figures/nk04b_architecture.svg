@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 900" width="1700" height="900" role="img">
+<title>NK-04b model architecture</title><rect width="100%" height="100%" fill="#fdfdfb"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<text x="40" y="56" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1c1c1c" text-anchor="start">NK-04b: peak-set transformer, spectrum to fingerprint</text>
+<text x="40" y="94" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#444" text-anchor="start">One MS/MS spectrum in, 2,048 Morgan-bit probabilities out. Width 384, 4 layers, 8 heads, 8,336,768 parameters per model.</text>
+<rect x="40" y="150" width="330" height="200" rx="12" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="205" y="188" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">One spectrum</text>
+<text x="205" y="216" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">up to 128 strongest peaks</text>
+<text x="205" y="244" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">(m/z, sqrt relative intensity)</text>
+<text x="205" y="272" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">+ precursor m/z, adduct (10),</text>
+<text x="205" y="300" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">ion mode, collision energy</text>
+<rect x="450" y="130" width="400" height="130" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="650" y="166" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c1c1c" text-anchor="middle">Peak features, 257 per peak</text>
+<text x="650" y="193" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">sin/cos of m/z and of neutral loss</text>
+<text x="650" y="220" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">(precursor - m/z), 64 wavelengths</text>
+<text x="650" y="247" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">0.01 to 1000 Da, + intensity</text>
+<rect x="450" y="290" width="400" height="140" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="650" y="326" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c1c1c" text-anchor="middle">Global features, 142</text>
+<text x="650" y="353" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">14 values (precursor/1000, adducts,</text>
+<text x="650" y="380" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">mode, CE, CE missing)</text>
+<text x="650" y="407" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">+ Fourier of precursor m/z</text>
+<path d="M370 220L434.728 199.772" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="450,195 437.115,207.408 432.342,192.137" fill="#555"/>
+<path d="M370 290L437.959 349.464" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="450,360 432.691,355.485 443.227,343.443" fill="#555"/>
+<rect x="930" y="130" width="250" height="130" rx="12" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="1055" y="168" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">MLP</text>
+<text x="1055" y="196" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">257 &gt; 384 &gt; 384</text>
+<text x="1055" y="224" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">(GELU)</text>
+<rect x="930" y="290" width="250" height="140" rx="12" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="1055" y="328" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">MLP</text>
+<text x="1055" y="356" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">142 &gt; 384 &gt; 384</text>
+<text x="1055" y="384" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">(GELU)</text>
+<path d="M850 195L914 195" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="930,195 914,203 914,187" fill="#555"/>
+<path d="M850 360L914 360" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="930,360 914,368 914,352" fill="#555"/>
+<rect x="1260" y="175" width="400" height="190" rx="12" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="1460" y="213" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Token sequence</text>
+<text x="1460" y="241" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">[ global | peak 1 | peak 2 | ... | peak N ]</text>
+<text x="1460" y="269" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">one token per peak, one global token</text>
+<text x="1460" y="297" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">no position encoding, padding masked</text>
+<path d="M1180 195L1246.05 232.156" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1260,240 1242.13,239.128 1249.98,225.183" fill="#555"/>
+<path d="M1180 360L1247.2 309.6" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1260,300 1252,316 1242.4,303.2" fill="#555"/>
+<path d="M1460 365L1460 424" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1460,440 1452,424 1468,424" fill="#555"/>
+<rect x="1000" y="440" width="660" height="190" rx="12" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="1330" y="480" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="middle">Transformer encoder, 4 layers</text>
+<text x="1330" y="509" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">8 heads of 48 dims, feed-forward 1,536, GELU,</text>
+<text x="1330" y="538" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">pre-norm, dropout 0.1 (training)</text>
+<text x="1330" y="567" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">every peak attends to every other peak,</text>
+<text x="1330" y="596" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">so fragments linked by a loss can find each other</text>
+<path d="M1000 535L896 535" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="880,535 896,527 896,543" fill="#555"/>
+<rect x="420" y="440" width="460" height="190" rx="12" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="650" y="480" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="middle">Read the global token</text>
+<text x="650" y="509" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">LayerNorm &gt; Linear 384 &gt; 2,048</text>
+<text x="650" y="538" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">one logit per Morgan bit</text>
+<text x="650" y="567" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">(radius 2, 2,048 bits)</text>
+<text x="650" y="596" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">sigmoid gives bit probabilities</text>
+<path d="M650 630L650 684" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="650,700 642,684 658,684" fill="#555"/>
+<rect x="260" y="700" width="780" height="150" rx="12" fill="#f1e3f3" stroke="#7a3f86" stroke-width="2.5"/>
+<text x="650" y="740" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="middle">Predicted fingerprint of the unknown molecule</text>
+<text x="650" y="769" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">probabilities averaged over the molecule&#x27;s spectra (up to 20)</text>
+<text x="650" y="798" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#2b2b2b" text-anchor="middle">3 seeds (42, 43, 44) are trained; the notebook uses all 3</text>
+<text x="1090" y="740" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#1c1c1c" text-anchor="start">Training: AdamW 3e-4, cosine schedule,</text>
+<text x="1090" y="772" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#1c1c1c" text-anchor="start">batch 512, 15 epochs, plain BCE per bit,</text>
+<text x="1090" y="804" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#1c1c1c" text-anchor="start">bf16 on GPU; inference in float32 on CPU.</text>
+<rect x="40" y="868" width="26" height="26" rx="5" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="76" y="889" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">learned (trained weights)</text>
+<rect x="370" y="868" width="26" height="26" rx="5" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="406" y="889" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">fixed step, no training</text>
+<rect x="700" y="868" width="26" height="26" rx="5" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="736" y="889" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">data in</text>
+<rect x="1030" y="868" width="26" height="26" rx="5" fill="#f1e3f3" stroke="#7a3f86" stroke-width="2.5"/>
+<text x="1066" y="889" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">output</text>
+</svg>

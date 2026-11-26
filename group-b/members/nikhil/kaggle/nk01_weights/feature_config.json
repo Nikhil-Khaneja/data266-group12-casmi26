@@ -1,0 +1,22 @@
+{
+ "exp_id": "NK-01",
+ "n_bins": 1000,
+ "fp_bits": 2048,
+ "hidden": 1024,
+ "dropout": 0.2,
+ "adducts": [
+  "[M+H]+",
+  "[M-H]-",
+  "[M+Na]+",
+  "[M+NH4]+",
+  "[M+K]+",
+  "[M+Cl]-",
+  "[M+CH2O2-H]-"
+ ],
+ "n_in": 1011,
+ "similarity": "tanimoto",
+ "ppm": 10.0,
+ "seed": 42,
+ "weights": "nk01_model.pt",
+ "note": "weights and config only, no competition data"
+}

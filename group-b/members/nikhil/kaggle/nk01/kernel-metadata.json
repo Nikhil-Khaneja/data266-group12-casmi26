@@ -1,0 +1,13 @@
+{
+  "id": "khanejanikhil/casmi26-nk01-infer",
+  "title": "casmi26 nk01 infer",
+  "code_file": "notebook_nk01.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": ["khanejanikhil/casmi26-nk01-weights", "khanejanikhil/casmi26-wheels"],
+  "competition_sources": ["enveda-CASMI26-molecule-id-mass-spectra"],
+  "kernel_sources": []
+}
