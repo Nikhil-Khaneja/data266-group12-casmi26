@@ -1,0 +1,35 @@
+# Competition data (CC BY-NC, must not be redistributed)
+data/*
+!data/README.md
+
+# Secrets and credentials - never commit
+kaggle.json
+access_token
+.env
+*.key
+*.pem
+.kaggle*
+
+# Model outputs and large artifacts
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.npy
+*.npz
+*.pkl
+outputs/
+submissions/*.csv
+wandb/
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.venv/
+.venv-*/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# wheels and weights for Kaggle notebooks
+*.whl
