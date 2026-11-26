@@ -1,6 +1,12 @@
 # Team management: open items (taken over from PM, 2026-11-26)
 
-Repo management now sits with the Senior Manager (Claude session for Nikhil). PM's plan is `docs/TEAM_PLAN.md`; this file tracks what is still open at team level.
+## Who manages what (decided by Nikhil, 2026-11-26)
+| Level | Owner | Scope |
+|---|---|---|
+| Group | **Senior Manager** | Shibin, Saket, Manjot; TEAM_PLAN, CHARTER, RULES_CHECK approvals for the team; timeline; this repo and its PRs; daily submission-slot count |
+| Personal | **PM** | Nikhil's private repo and Track 1 (NK-xx) with Dev, QA and GPU_DEV; hands finished Track 1 pieces to the Manager for the `nikhil` branch |
+
+The copies of the team docs in this repo are the source of truth. PM's plan is `docs/TEAM_PLAN.md`; this file tracks what is still open at group level.
 
 ## Decisions waiting for Nikhil (TEAM_PLAN section 9)
 | # | Decision | Recommendation |
