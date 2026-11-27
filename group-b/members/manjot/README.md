@@ -1,5 +1,7 @@
 # Manjot: Track 3 (contrastive spectrum-molecule model)
 
+**New here? Start with your kickoff note: [`docs/kickoff/manjot.md`](../../docs/kickoff/manjot.md).**
+
 **Proposal focus (a hint only, you choose):** peak sequence models.
 **Track (proposed 2026-11-26, Nikhil confirms): Track 3: contrastive spectrum-molecule model.** Full plan, common setup, timeline and how to submit: **`docs/TEAM_PLAN.md`** (read it first, sections 4-6 and your track in section 5).
 **Your own models:** you build your own models end to end, solo. Do not copy Nikhil's pieces (peak transformer, library search, LightGBM re-ranker). The course needs 2-3 architectures from each member, each submitted to the leaderboard, with at least one failed approach analysed. Experiment IDs: MK-01, MK-02, ...
