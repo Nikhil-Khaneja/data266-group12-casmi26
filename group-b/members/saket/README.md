@@ -1,4 +1,4 @@
-# Saket
+# Saket: Track 4 (pretrained spectrum embeddings (DreaMS))
 
 **Proposal focus (a hint only, you choose):** fingerprint prediction.
 **Track (proposed 2026-11-26, Nikhil confirms): Track 4: pretrained spectrum embeddings (DreaMS).** Full plan, common setup, timeline and how to submit: **`docs/TEAM_PLAN.md`** (read it first, sections 4-6 and your track in section 5).
@@ -24,3 +24,22 @@ Free public external data is allowed (charter rule 6); NIST is banned; record ev
 [ ] Tell PM before submitting (5 per day for the whole team); experiment ID as the message
 [ ] Seeds fixed, requirements pinned; no data, outputs, weights or credentials in git
 ```
+
+## Folder layout (same for everyone, see `docs/STRUCTURE.md`)
+```
+members/saket/
+  README.md          this file: track, experiment table, how to run
+  requirements.txt   pinned versions
+  src/               train.py, predict.py and your modules
+  configs/SK-01.json  one config per experiment
+  reports/SK-01.md    one report per experiment (pre-registration, numbers, verdict)
+  notebooks/         exploration only, outputs cleared
+  kaggle/SK-01/       notebook script + kernel-metadata.json, for submitted experiments
+  outputs/           git-ignored: predictions, caches, weights
+```
+Start an experiment: `python3 tools/new_experiment.py saket SK-01 "<idea>"`.
+
+## My experiments
+| ID | Idea | Status | Val A | NP 75% | Kaggle | Report |
+|---|---|---|---|---|---|---|
+| SK-01 |  | planned |  |  |  | `reports/SK-01.md` |

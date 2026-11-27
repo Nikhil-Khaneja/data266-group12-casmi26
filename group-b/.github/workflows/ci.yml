@@ -25,6 +25,43 @@ jobs:
           if git grep -nE '(gh[pousr]_[A-Za-z0-9]{30,}|KGAT_[A-Za-z0-9]{20,}|"key"[[:space:]]*:[[:space:]]*"[0-9a-f]{32}"|-----BEGIN [A-Z ]*PRIVATE KEY-----)' -- . ':!.github/workflows/ci.yml'; then
             echo "Possible secret found"; exit 1; fi
 
+  structure:
+    name: folder layout and notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Member folders follow docs/STRUCTURE.md
+        run: |
+          fail=0
+          for m in nikhil shibin saket manjot; do
+            for f in README.md requirements.txt src configs reports notebooks kaggle; do
+              [ -e "members/$m/$f" ] || { echo "members/$m/$f missing"; fail=1; }
+            done
+          done
+          declare -A P=([nikhil]=NK [shibin]=SB [saket]=SK [manjot]=MK)
+          for m in "${!P[@]}"; do
+            for f in members/$m/reports/*.md members/$m/configs/*.json; do
+              [ -e "$f" ] || continue
+              b=$(basename "$f"); b=${b%.*}
+              case "$b" in _TEMPLATE|_EXAMPLE) continue;; esac
+              [[ "$b" =~ ^${P[$m]}-[0-9]{2} ]] || { echo "$f: name must start with ${P[$m]}-NN"; fail=1; }
+            done
+          done
+          exit $fail
+      - name: Notebooks are committed with outputs cleared
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          bad = []
+          for p in subprocess.run(["git", "ls-files", "*.ipynb"], capture_output=True, text=True).stdout.split():
+              nb = json.load(open(p))
+              if any(c.get("outputs") for c in nb.get("cells", []) if c.get("cell_type") == "code"):
+                  bad.append(p)
+          if bad:
+              print("Clear outputs before committing (e.g. jupyter nbconvert --clear-output --inplace):", *bad, sep="\n  ")
+              sys.exit(1)
+          EOF
+
   tests:
     name: unit tests (no data)
     runs-on: ubuntu-latest

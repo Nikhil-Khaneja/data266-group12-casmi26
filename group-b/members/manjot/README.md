@@ -1,4 +1,4 @@
-# Manjot
+# Manjot: Track 3 (contrastive spectrum-molecule model)
 
 **Proposal focus (a hint only, you choose):** peak sequence models.
 **Track (proposed 2026-11-26, Nikhil confirms): Track 3: contrastive spectrum-molecule model.** Full plan, common setup, timeline and how to submit: **`docs/TEAM_PLAN.md`** (read it first, sections 4-6 and your track in section 5).
@@ -24,3 +24,22 @@ Free public external data is allowed (charter rule 6); NIST is banned; record ev
 [ ] Tell PM before submitting (5 per day for the whole team); experiment ID as the message
 [ ] Seeds fixed, requirements pinned; no data, outputs, weights or credentials in git
 ```
+
+## Folder layout (same for everyone, see `docs/STRUCTURE.md`)
+```
+members/manjot/
+  README.md          this file: track, experiment table, how to run
+  requirements.txt   pinned versions
+  src/               train.py, predict.py and your modules
+  configs/MK-01.json  one config per experiment
+  reports/MK-01.md    one report per experiment (pre-registration, numbers, verdict)
+  notebooks/         exploration only, outputs cleared
+  kaggle/MK-01/       notebook script + kernel-metadata.json, for submitted experiments
+  outputs/           git-ignored: predictions, caches, weights
+```
+Start an experiment: `python3 tools/new_experiment.py manjot MK-01 "<idea>"`.
+
+## My experiments
+| ID | Idea | Status | Val A | NP 75% | Kaggle | Report |
+|---|---|---|---|---|---|---|
+| MK-01 |  | planned |  |  |  | `reports/MK-01.md` |

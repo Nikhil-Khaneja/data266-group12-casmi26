@@ -27,3 +27,8 @@ per model, and `build.py` to glue them into one file per notebook. Copy the patt
 Do not copy the model parts (peak transformer, library search, re-ranker): those are Track 1's architecture.
 Weights, wheels and the pool are private Kaggle datasets and are not in git. Training code and experiments stay
 in Nikhil's private repo until each piece is finished.
+
+## Folder layout
+Same as every member (`docs/STRUCTURE.md`): `src/`, `configs/<ID>.json`, `reports/<ID>.md`, `notebooks/`, `kaggle/`.
+`kaggle/` keeps its existing sub-folders (`sanity/`, `nk01/`, `nk03/`, `nk05/`) because the Kaggle slugs and `build.py` depend on them.
+Finished Track 1 pieces (training code, reports) arrive here from the private repo, one PR at a time.

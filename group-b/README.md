@@ -31,15 +31,20 @@ Track owners are proposed in `docs/TEAM_PLAN.md` section 2 and confirmed by Nikh
 
 Full history: [`docs/submissions.md`](docs/submissions.md). Leader about 0.55.
 
-## Layout
+## Layout (full map and naming rules: [`docs/STRUCTURE.md`](docs/STRUCTURE.md))
 ```
 shared/          code everyone uses: split, metric, tautomer key, candidates, proxy, predictions
+tools/           evaluate.py (team scorer), new_experiment.py, kaggle/ submission checkers
 tests/           unit tests for shared/ and the Kaggle tools (data tests skip without data/)
-tools/kaggle/    submission checkers: validate_strict.py, check_local.py, check_run.py
-members/<name>/  each member's finished models: models/, notebooks/, kaggle/, README.md
+members/<name>/  README, requirements.txt, src/, configs/, reports/, notebooks/, kaggle/ (same for all)
 final/           the team blend and the final Kaggle notebook (built 12-10 to 12-12)
 docs/            plan, charter, rules check, experiment log, submission log, design
 data/            competition data, git-ignored, never committed
+```
+
+## Start an experiment
+```
+python3 tools/new_experiment.py shibin SB-01 "rule-based fragmentation score"
 ```
 
 ## Rules that apply to this repo

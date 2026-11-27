@@ -1,0 +1,22 @@
+{
+  "experiment_id": "XX-00",
+  "owner": "name",
+  "created": "YYYY-MM-DD",
+  "idea": "",
+  "baseline": "",
+  "seeds": [42, 43, 44],
+  "data": {
+    "train": "data/raw/train.parquet",
+    "exclusion": "data/derived/exclusion_rows.parquet",
+    "split": "shared/split.py assign_split + val_part (tune on Val A, Val B once)",
+    "hold_out_np_examples": true
+  },
+  "candidates": {
+    "pool": "train + COCONUT kept (casmi26-external-pool)",
+    "ppm": 10,
+    "adducts": "all ten, shared/candidates.py"
+  },
+  "model": {},
+  "training": {},
+  "outputs_dir": "members/<name>/outputs/<EXP-ID>/"
+}
