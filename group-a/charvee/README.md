@@ -18,11 +18,11 @@ was attached to.
 | 01 | `01_library_search_baseline` | 2026-11-13 07:21 | 0.126 | Own spectral-library search baseline |
 | 02 | `02_library_analog_formula` | 2026-11-14 22:48 | 0.088 | Own v2: neutral-mass windows, analogs, formula isomers |
 | 03 | `03_public_stack_reproduction` | 2026-11-22 12:09 | 0.500 | Reproduced the public multi-stage stack |
-| 04 | `04_stack_aprior_v2_e180x` | 2026-11-22 13:47 | **0.501** | APRIOR v2 + lossless finishing + E180X demotion |
+| 04 | `04_stack_aprior_v2_e180x` | 2026-11-22 13:47 | 0.501 | APRIOR v2 + lossless finishing + E180X demotion |
 | 05 | `05_e180x_nnet_anchors10` | 2026-11-22 20:23 | 0.501 | Ablation: network anchors 5 → 10 (no change) |
 | 06 | `06_e180x_tierb_off` | 2026-11-22 21:58 | 0.501 | Ablation: E180X tier B off (no change) |
-| 07 | `07_vnp_finishing` | 2026-11-27 03:11 | pending | Virtual-NP stack + lossless finishing |
-| 08 | `08_vnp_finishing_npf` | 2026-11-27 03:11 | pending | Same as 07 + NPF natural-product family prior |
+| 07 | `07_vnp_finishing` | 2026-11-27 03:11 | **0.509** | Virtual-NP stack + lossless finishing |
+| 08 | `08_vnp_finishing_npf` | 2026-11-27 03:11 | **0.509** | Same as 07 + NPF natural-product family prior |
 
 ## Architecture
 
@@ -93,7 +93,8 @@ natural-product likeness) and, in 08, NPF (a prior on which biosynthetic familie
 - **05, 06.** One-change-at-a-time ablations. Both scored 0.501, so the network anchor count and the E180X
   tier B do not change the public score.
 - **07, 08.** We added the lossless-finishing stage (with its snapshot refill pool) and the NPF prior to the 0.509
-  virtual-natural-product notebook. No public notebook had combined these.
+  virtual-natural-product notebook. No public notebook had combined these. Both scored 0.509, the same as the base, so
+  these stages do not move the public score once the virtual tier is in.
 
 ## Credits
 
