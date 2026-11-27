@@ -1,0 +1,14 @@
+{
+  "exp": "NK-03d ensemble",
+  "width": 2048,
+  "depth": 3,
+  "n_in": 1014,
+  "fp_bits": 2048,
+  "adducts": ["[M+H]+", "[M+NH4]+", "[M-H2O+H]+", "[M-2H2O+H]+", "[M+Na]+", "[M+K]+", "[M-H]-", "[M-H2O-H]-", "[M+CH2O2-H]-", "[M+Cl]-"],
+  "models": ["model_s42.pt", "model_s43.pt", "model_s44.pt"],
+  "w_with_external_pool": 0.4,
+  "w_train_only": 0.2,
+  "rdkit_features": "2026.9.2",
+  "rdkit_pool_keys": "2026.03.3",
+  "note": "Copy to nk03_config.json next to the three state_dict files (torch.save of model.state_dict(), cpu). Weights and config only."
+}

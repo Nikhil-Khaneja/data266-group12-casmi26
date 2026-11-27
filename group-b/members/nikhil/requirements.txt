@@ -1,0 +1,5 @@
+polars==2.1.0
+pyarrow==26.0.1
+numpy==2.5.5
+rdkit==2026.9.2
+torch==2.15.0

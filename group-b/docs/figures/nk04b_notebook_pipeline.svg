@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1000" width="1700" height="1000" role="img">
+<title>NK-04b notebook pipeline</title><rect width="100%" height="100%" fill="#fdfdfb"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<text x="40" y="56" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700" fill="#1c1c1c" text-anchor="start">Notebook that Kaggle re-runs on the hidden test</text>
+<text x="40" y="94" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#444" text-anchor="start">Internet off, CPU. Output: submission.csv with 25 ranked SMILES per molecule. Measured on a Mac: 28 s with stored keys.</text>
+<rect x="30" y="140" width="300" height="150" rx="12" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="180" y="178" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Hidden test</text>
+<text x="180" y="206" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">about 1,500 spectra,</text>
+<text x="180" y="234" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">about 400 molecules,</text>
+<text x="180" y="262" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">ten adducts</text>
+<rect x="380" y="140" width="330" height="150" rx="12" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="545" y="178" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">NK-04b, 3 seeds</text>
+<text x="545" y="206" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">spectrum to fingerprint</text>
+<text x="545" y="234" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">probabilities (8.3 M</text>
+<text x="545" y="262" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">parameters each)</text>
+<path d="M330 215L364 215" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="380,215 364,223 364,207" fill="#555"/>
+<rect x="1350" y="140" width="320" height="150" rx="12" fill="#f1e3f3" stroke="#7a3f86" stroke-width="2.5"/>
+<text x="1510" y="178" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Predicted fingerprint</text>
+<text x="1510" y="206" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">per molecule: mean over</text>
+<text x="1510" y="234" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">its spectra, one set</text>
+<text x="1510" y="262" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">per model</text>
+<path d="M710 215L1334 215" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1350,215 1334,223 1334,207" fill="#555"/>
+<text x="1030" y="203" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#444" text-anchor="middle">run on the test spectra</text>
+<rect x="30" y="380" width="300" height="130" rx="12" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="180" y="418" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Train structures</text>
+<text x="180" y="446" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">275,810, rebuilt from</text>
+<text x="180" y="474" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#2b2b2b" text-anchor="middle">train.parquet</text>
+<rect x="30" y="540" width="300" height="190" rx="12" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="180" y="578" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">COCONUT</text>
+<text x="180" y="605" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">475,521 structures,</text>
+<text x="180" y="632" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">private dataset, stored</text>
+<text x="180" y="659" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">tautomer keys (RDKit</text>
+<text x="180" y="686" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">2026.03.3), CC BY 4.0</text>
+<rect x="380" y="400" width="300" height="290" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="530" y="438" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Merge (plain rule)</text>
+<text x="530" y="465" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">drop COCONUT rows</text>
+<text x="530" y="492" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">whose tautomer or plain</text>
+<text x="530" y="519" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">key is in train; dedupe</text>
+<text x="530" y="546" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">by tautomer key.</text>
+<text x="530" y="573" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">445,103 kept.</text>
+<text x="530" y="600" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">Pool 720,913, by mass</text>
+<path d="M330 445L369.237 488.161" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="380,500 363.318,493.542 375.157,482.78" fill="#555"/>
+<path d="M330 635L366.892 609.175" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="380,600 371.48,615.729 362.305,602.622" fill="#555"/>
+<rect x="720" y="400" width="290" height="290" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="865" y="438" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Mass window</text>
+<text x="865" y="465" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">neutral mass from</text>
+<text x="865" y="492" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">precursor + adduct;</text>
+<text x="865" y="519" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">keep structures within</text>
+<text x="865" y="546" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">10 ppm (searchsorted).</text>
+<text x="865" y="573" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">Median 107 candidates</text>
+<text x="865" y="600" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">on the visible test</text>
+<path d="M680 545L704 545" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="720,545 704,553 704,537" fill="#555"/>
+<rect x="1050" y="400" width="260" height="290" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="1180" y="436" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c1c1c" text-anchor="middle">Candidate fingerprints</text>
+<text x="1180" y="463" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">RDKit Morgan,</text>
+<text x="1180" y="490" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">radius 2, 2,048 bits,</text>
+<text x="1180" y="517" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">for window</text>
+<text x="1180" y="544" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">candidates only</text>
+<text x="1180" y="571" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">(47,512 visible test)</text>
+<path d="M1010 545L1034 545" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1050,545 1034,553 1034,537" fill="#555"/>
+<rect x="1350" y="400" width="320" height="290" rx="12" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="1510" y="438" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1c1c1c" text-anchor="middle">Score and rank</text>
+<text x="1510" y="465" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">score = mean over 3</text>
+<text x="1510" y="492" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">models of cosine</text>
+<text x="1510" y="519" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">- 0.3 x |ppm| / 10</text>
+<text x="1510" y="546" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">no source bonus;</text>
+<text x="1510" y="573" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">ties by key; top 25;</text>
+<text x="1510" y="600" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">short lists filled to 25</text>
+<path d="M1310 545L1334 545" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1350,545 1334,553 1334,537" fill="#555"/>
+<path d="M1510 290L1510 384" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1510,400 1502,384 1518,384" fill="#555"/>
+<rect x="1350" y="770" width="320" height="150" rx="12" fill="#f1e3f3" stroke="#7a3f86" stroke-width="2.5"/>
+<text x="1510" y="810" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1c1c1c" text-anchor="middle">submission.csv</text>
+<text x="1510" y="837" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">molecule_id, 25 SMILES</text>
+<text x="1510" y="864" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">joined by ; (LF line ends)</text>
+<text x="1510" y="891" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#2b2b2b" text-anchor="middle">nk03_mode.txt = full</text>
+<path d="M1510 690L1510 754" stroke="#555" stroke-width="3" fill="none"/>
+<polygon points="1510,770 1502,754 1518,754" fill="#555"/>
+<text x="30" y="800" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#444" text-anchor="start">Not in the notebook: PubChem (not used).</text>
+<text x="30" y="834" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#444" text-anchor="start">Match key at scoring: Kaggle&#x27;s RDKit tautomer InChIKey14.</text>
+<text x="30" y="868" font-family="Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#444" text-anchor="start">Unchecked on Kaggle: run time with stored keys.</text>
+<rect x="40" y="968" width="26" height="26" rx="5" fill="#dbe8fb" stroke="#2f5fa8" stroke-width="2.5"/>
+<text x="76" y="989" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">learned (trained weights)</text>
+<rect x="370" y="968" width="26" height="26" rx="5" fill="#fbefd2" stroke="#a8780f" stroke-width="2.5"/>
+<text x="406" y="989" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">fixed step, no training</text>
+<rect x="700" y="968" width="26" height="26" rx="5" fill="#e6f2e3" stroke="#4a7c3f" stroke-width="2.5"/>
+<text x="736" y="989" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">data in</text>
+<rect x="1030" y="968" width="26" height="26" rx="5" fill="#f1e3f3" stroke="#7a3f86" stroke-width="2.5"/>
+<text x="1066" y="989" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#1c1c1c" text-anchor="start">output</text>
+</svg>

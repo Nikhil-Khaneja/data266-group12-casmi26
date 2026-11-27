@@ -1,0 +1,6 @@
+# Pin every package you use (name==version). Same versions as the team where shared:
+polars==2.1.0
+pyarrow==26.0.1
+numpy==2.5.5
+rdkit==2026.9.2
+# add yours below, each with an OSI licence that allows commercial use (docs/RULES_CHECK.md):
