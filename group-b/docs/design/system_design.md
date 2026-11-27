@@ -220,7 +220,7 @@ Common rules for all: free public data only, each source listed in `docs/RULES_C
 5. Hand PM the notebook folder and the experiment ID. PM pushes and submits, if the gate allows.
 
 ## 8b. GPU_DEV (RTX 4090 machine)
-Per `docs/gpu_setup.md` in Nikhil's private repo (PM's setup note, not copied here): a second Claude session, GPU_DEV, runs on a separate machine with an RTX 4090 for the heavier training runs (for example NK-02c/d at full size, or the other members' larger models).
+Per `docs/gpu_setup.md` in Nikhil's private repo (PM's setup note, not copied here): a second working session, GPU_DEV, runs on a separate machine with an RTX 4090 for the heavier training runs (for example NK-02c/d at full size, or the other members' larger models).
 - **Branch:** GPU_DEV commits and pushes only to `gpu-dev`. PM reviews and merges. `main` is PM's.
 - **Rules are the same:** no Kaggle submissions (PM only), no data, tokens or weights in git, aggregates only in printed output, free public external data only (charter rule 6). It keeps its own git-ignored `data/raw/` copy (Kaggle rule 2.4).
 - **Reading list before work:** `docs/CHARTER.md`, `docs/RULES_CHECK.md` (the 2026-11-22 correction), `docs/kaggle_notebook_submission.md` and this document.
