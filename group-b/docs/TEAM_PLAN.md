@@ -28,7 +28,7 @@ Owners were matched to the proposal focus: Shibin to ranking and error analysis,
 
 | What | Number | Source |
 |---|---|---|
-| Best Kaggle public score | **0.250** (NK-04b, 3 seeds, train + COCONUT pool) | `docs/submissions.md` row 5 |
+| Best Kaggle public score | **0.265** (NK-05, 2026-11-27; +0.015 over NK-04b's 0.250, inside the ±0.03 noise) | `docs/submissions.md` row 7 |
 | Unlogged team submission, 2026-11-26 05:03 UTC (blank description; owner to add the row) | 0.137 | Kaggle Submissions tab, ref 58927680 |
 | Leader | about 0.55 | public leaderboard |
 | NK-05 library search, local, Val B | class 1-like 0.591 -> 0.789; class 2-like 0.483 -> 0.472 (no change) | `docs/experiment_log.md` NK-05 |
@@ -65,9 +65,9 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
 ## 5. Track details
 
 ### Track 1: Nikhil (spectrum encoder + library search + re-ranker)
-- **Done:** NK-01 MLP (0.126), NK-04b peak transformer (0.250), NK-05 library search (QA passed, waiting for Kaggle).
+- **Done:** NK-01 MLP (0.126), NK-04b peak transformer (0.250), NK-05 library search (0.265, 2026-11-27).
 - **Next:**
-  1. Submit NK-05.
+  1. ~~Submit NK-05.~~ Done: 0.265 (2026-11-27).
   2. Build an origin-blind re-ranker: no features that reveal train vs COCONUT, single-origin training lists. Pre-register it and test it on a fresh split.
   3. If that fails, switch to a neural pair classifier.
   4. Build the final blend (section 7).

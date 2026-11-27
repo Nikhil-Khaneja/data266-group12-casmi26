@@ -7,18 +7,16 @@ Also: final blend, submissions, report. Full plan: `docs/TEAM_PLAN.md` section 5
 |---|---|---|---|
 | PM-00b | Mass-error sanity scorer (floor) | 0.108 | `kaggle/_sanity_main.py`, `kaggle/sanity/` |
 | NK-01 | Spectrum -> Morgan-2048 fingerprint MLP | 0.126 (course baseline) | `kaggle/_nk01_main.py`, `kaggle/nk01/` |
-| NK-04b | Peak-set transformer, 3 seeds, train + COCONUT pool | **0.250** | `kaggle/_nk03_main.py`, `kaggle/nk03/` |
+| NK-04b | Peak-set transformer, 3 seeds, train + COCONUT pool | 0.250 | `kaggle/_nk03_main.py`, `kaggle/nk03/` |
+| NK-05 | NK-04b + spectral-library analog score | **0.265** (below the 0.300 bar) | `kaggle/_nk05_main.py`, `kaggle/nk05/` |
 
-## Code here, not yet scored
-| ID | What | Status |
-|---|---|---|
-| NK-05 | NK-04b + spectral-library analog score | QA passed locally; waiting for the Kaggle submission. `kaggle/_nk05_main.py`, `kaggle/nk05/` |
+## Analysed failures (write-up coming from the private repo)
+- STAGE2-03 and STAGE2-04: stage-2 re-ranker variants, both failed their one-time test (`gpu-dev` branch).
 
 ## Next
-1. Submit NK-05.
-2. Origin-blind stage-2 re-ranker, pre-registered, tested on a fresh split.
-3. Fallback: neural pair classifier.
-4. Final blend in `final/` (TEAM_PLAN section 7).
+1. Origin-blind stage-2 re-ranker, pre-registered, tested on a fresh split (approved 2026-11-27, running on GPU_DEV).
+2. Fallback: neural pair classifier.
+3. Final blend in `final/` (TEAM_PLAN section 7).
 
 ## Kaggle notebook template (for every member)
 `kaggle/` is the reference: `_core.py` (shared notebook core: reads `test.parquet` from `/kaggle/input`, ten adducts,

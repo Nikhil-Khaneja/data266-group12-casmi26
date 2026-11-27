@@ -10,6 +10,7 @@ Team limit: 5 submissions per day. PM records each one with a screenshot saved i
 | 4 | 2026-11-22 | NK-01 | casmi26-nk01-infer v1 | 0.126 | candidate | ref 58713995 |
 | 5 | 2026-11-25 | NK-04b x3 ensemble, train + COCONUT pool (w 0.3, b 0) | casmi26-nk03-infer v1 | 0.250 | candidate | ref 58878102; mode full; commit run took 14,924 s (COCONUT keys recomputed: 4 of 20,000 sampled differed); 0.199 gate waived once by Nikhil |
 | 6 | 2026-11-26 05:03 UTC | unknown (blank description; likely Manjot, owner to confirm and add an experiment-log row) | submission.csv | 0.137 | no | ref 58927680; not submitted by PM |
+| 7 | 2026-11-27 03:50 UTC | NK-05: NK-04b x3 + library analog (B 3.2), train + COCONUT pool | casmi26-nk05-infer v1 | 0.265 | candidate (below Nikhil's 0.300 bar, not counted as best) | ref 58980249; mode full, library ok, check_run OK, 0 problems, 917 s |
 
 **Baseline for the course (G.6 Part B): NK-01, public score 0.126.** The mass-error sanity (PM-00b, 0.108) is the floor. Library-search baseline from the proposal is postponed (needs a decision on external data and the placeholder-test overlap).
 Screenshots of the two scoring errors are in the chat history; save new ones to `docs/screenshots/`.
