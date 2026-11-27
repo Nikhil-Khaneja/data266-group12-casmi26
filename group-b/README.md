@@ -9,6 +9,7 @@ Metric: MRR@25 on the tautomer-canonical InChIKey14.
 private repo or branch until they meet the bar in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Start here
+0. **New member?** Your kickoff note: `docs/kickoff/<name>.md`.
 1. [`docs/TEAM_PLAN.md`](docs/TEAM_PLAN.md): the four tracks, common setup, timeline, how to submit.
 2. Your own `members/<name>/README.md`: your track and checklist.
 3. [`CONTRIBUTING.md`](CONTRIBUTING.md): branches, pull requests, and what counts as finished.

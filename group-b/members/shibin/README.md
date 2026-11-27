@@ -1,5 +1,7 @@
 # Shibin: Track 2 (in-silico fragmentation scoring)
 
+**New here? Start with your kickoff note: [`docs/kickoff/shibin.md`](../../docs/kickoff/shibin.md).**
+
 **Proposal focus (a hint only, you choose):** ranking losses, error analysis, presentation.
 **Track (proposed 2026-11-26, Nikhil confirms): Track 2: in-silico fragmentation scoring (+ team error analysis).** Full plan, common setup, timeline and how to submit: **`docs/TEAM_PLAN.md`** (read it first, sections 4-6 and your track in section 5).
 **Your own models:** you build your own models end to end, solo. Do not copy Nikhil's pieces (peak transformer, library search, LightGBM re-ranker). The course needs 2-3 architectures from each member, each submitted to the leaderboard, with at least one failed approach analysed. Experiment IDs: SB-01, SB-02, ...
