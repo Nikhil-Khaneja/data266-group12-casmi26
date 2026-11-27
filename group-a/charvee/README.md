@@ -23,7 +23,7 @@ was attached to.
 | 06 | `06_e180x_tierb_off` | 2026-11-22 21:58 | 0.501 | Ablation: E180X tier B off (no change) |
 | 07 | `07_vnp_finishing` | 2026-11-27 03:11 | **0.509** | Virtual-NP stack + lossless finishing |
 | 08 | `08_vnp_finishing_npf` | 2026-11-27 03:11 | **0.509** | Same as 07 + NPF natural-product family prior |
-| 09 | `09_offline_pubchem_rescorer` | not submitted | offline | Learned PubChem-channel scorer: +0.037 MRR@25 on the NP panel (CV) |
+| 09 | `09_offline_pubchem_rescorer` | not submitted | offline | Learned PubChem-channel scorer: benchmark leak found, no gain after controlling it |
 
 ## Architecture
 
@@ -97,10 +97,12 @@ natural-product likeness) and, in 08, NPF (a prior on which biosynthetic familie
   virtual-natural-product notebook. No public notebook had combined these. Both scored 0.509, the same as the base, so
   these stages do not move the public score once the virtual tier is in.
 
-- **09 (offline).** We replaced the PubChem channel's hand-set prior with a learned listwise scorer and validated it on
-  the 250-molecule natural-product panel, using fold-safe fingerprint scores and molecule-grouped CV. It gained +0.037
-  MRR@25 (95% CI +0.016 to +0.059). It mainly learns that natural-product membership and LOTUS literature should
-  outweigh raw PubChem popularity. Details are in `09_offline_pubchem_rescorer/`.
+- **09 (offline, negative result).** We tried replacing the PubChem channel's hand-set prior with a learned scorer,
+  validated on the 250-molecule natural-product panel with fold-safe fingerprint scores and molecule-grouped CV. The
+  apparent +0.037 gain came from a leak in the benchmark's "answer not in the pool" replay. Removing pool structures
+  removes almost every natural product except the answer, so natural-product flags give the answer away. Without those
+  features the gain is +0.018 with a CI that includes zero, so we did not submit it. Details are in
+  `09_offline_pubchem_rescorer/`.
 
 ## Credits
 

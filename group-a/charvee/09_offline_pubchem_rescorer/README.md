@@ -1,7 +1,7 @@
-# 09 · Learned PubChem-channel re-scorer (offline experiment)
+# 09 · Learned PubChem-channel re-scorer (offline experiment, negative result)
 
-This is not a Kaggle submission yet. It is an offline test of an original change to the pipeline, run before spending
-any submissions on it.
+This is not a Kaggle submission. It is an offline test of an original change to the pipeline. The gain it first seemed
+to show came from a leak in the benchmark, and once the leak is controlled it is within noise, so we did not submit it.
 
 ## Why this stage
 
@@ -13,69 +13,63 @@ The proxy is the 250 `enveda-np-examples` molecules. They are the only training 
 pipeline as the hidden test, and the public `casmi26-natural-product-panel-benchmark` dataset (dmitriigluzdov) caches
 every candidate and score for them.
 
-The weakest case in the pipeline is a test molecule whose structure is not in the candidate pool. Its answer can then
-only come from the **PubChem channel**: every PubChem structure within 10 ppm of the measured neutral mass, scored as
+The weakest case in the pipeline is a test molecule whose structure is not in the candidate pool (training set ∪
+COCONUT). Its answer can then only come from the **PubChem channel**: every PubChem structure within 10 ppm of the
+measured neutral mass, scored as
 
 ```
-S = z(fingerprint score) + λ · (log SIDs + log PMIDs + 0.5·depositor bonus + 1.0·NP bonus + 0.5·log LOTUS refs)
+S = z(fingerprint score) + 0.15 · (log SIDs + log PMIDs + 0.5·depositor bonus + 1.0·NP bonus + 0.5·log LOTUS refs
+                                   + 0.5·log synonyms)
 ```
 
-with hand-set weights (λ = 0.15, scaled by window size). A gate (`S > 6 and pop ≥ 5`) then decides whether the
-channel's leader takes rank 1.
+A gate (`S > 6 and pop ≥ 5`) then decides whether the channel's leader takes rank 1.
 
-## The experiment
+## What we did
 
-`pubchem_rerank.py` replays the PubChem channel for the 250 panel molecules in the "answer only in PubChem" setting.
-Candidates already in the pool are removed, except the answer itself. It then compares:
-
-- `z`: fingerprint score only
-- `readme`: the benchmark's reference rule, `z + 0.25·(log SIDs + log PMIDs)`
-- `pipeline`: the pipeline's current hand-set prior
-- `learned`: a linear listwise-softmax model (numpy only) that maximises the probability of the answer within each
-  molecule's candidate list. It is scored with **5-fold cross-validation grouped by molecule**, so every molecule is
-  scored by weights fitted without it.
-
-Fingerprint scores come from the **fold-safe FPNet** (`fold0_full`), whose training left these molecules out. A model
-that has seen the panel (the `ab_full` / default column) makes the fingerprint term look far stronger than it will be
-on the hidden test.
+- `pubchem_rerank.py` replays the PubChem channel for the 250 panel molecules in the benchmark's "answer only in
+  PubChem" setting: candidates in the pool are removed, except the answer. It compares the pipeline's hand-set prior
+  with a learned linear listwise-softmax scorer (numpy only), scored with **5-fold cross-validation grouped by
+  molecule**. Run `FEATS=... python pubchem_rerank.py panel fold0_full`.
+- `gate_sim.py` replays the channel more faithfully. It rebuilds the pass-2 shortlist and applies the exact score
+  formula, the rank-1 gate and the slot merge, then grid-searches the pipeline's own weights under CV.
+- Fingerprint scores come from the **fold-safe FPNet** (`fold0_full`), whose training left these molecules out. A model
+  that has seen the panel makes the fingerprint term look much stronger than it will be on the hidden test.
 
 ## Results
 
-MRR@25 and top-1 of the PubChem list over all 250 molecules (`result_*.txt`):
+| Fingerprint model | Features | Pipeline MRR@25 | Learned MRR@25 | Δ (95% CI) |
+|---|---|---:|---:|---|
+| seen the panel (leaky model) | all | 0.959 | 0.964 | +0.005 [−0.008, +0.020] |
+| fold-safe | all | 0.913 | 0.954 | +0.041 [+0.021, +0.064] ⚠ leaky |
+| fold-safe | pipeline's features | 0.913 | 0.949 | +0.037 [+0.016, +0.059] ⚠ leaky |
+| fold-safe | **no natural-product features** | 0.913 | **0.931** | **+0.018 [−0.003, +0.041]** |
 
-| Fingerprint model | Rule | MRR@25 | Top-1 |
-|---|---|---:|---:|
-| fold-safe (realistic) | fingerprint only | 0.292 | 0.172 |
-| fold-safe | benchmark reference rule | 0.915 | 0.896 |
-| fold-safe | **pipeline (current)** | 0.913 | 0.888 |
-| fold-safe | **learned, pipeline features** | **0.949** | **0.944** |
-| fold-safe | learned, all features | 0.954 | 0.948 |
-| seen-the-panel (leaky) | pipeline (current) | 0.959 | 0.952 |
-| seen-the-panel (leaky) | learned, all features | 0.964 | 0.960 |
+`gate_sim.py` exposed the problem. With a large natural-product bonus, it promoted the PubChem leader to rank 1 for all
+246 molecules and was right every time (`result_gate_sim_leaky.txt`). Real data does not behave like that.
 
-- **Learned (pipeline features) minus pipeline: +0.037 MRR@25.** Paired-bootstrap 95% CI [+0.016, +0.059]; 17
-  molecules improve, 5 get worse.
-- With all features: +0.041, CI [+0.021, +0.064], 20 better / 2 worse.
-- With the leaky fingerprint model the gain shrinks to +0.005, which is not significant. A leaky benchmark would have
-  hidden this effect.
+### The leak
 
-**What the model learned.** Once the fingerprint model is honest, a candidate's documentation matters much more than the
-pipeline assumes. Per unit of fingerprint z-score, natural-product membership (COCONUT/LOTUS/NPAtlas) is worth about 4.7
-and log LOTUS references about 2.9. The pipeline currently gives both about 0.15 and 0.075.
+The benchmark simulates "answer not in the pool" by deleting every pool structure except the answer. The pool contains
+all of COCONUT, and 249 of the 250 answers are COCONUT natural products. So after the deletion, the answer is almost the
+only natural-product candidate left:
 
-## Caveats
+| Signal | Answers with it | Other remaining candidates with it |
+|---|---:|---:|
+| Natural-product flag (COCONUT/LOTUS/NPAtlas) | 95.3% | 0.02% |
+| LOTUS references | 83.4% | 0.01% |
+| PubChemLite member | 95.2% | 0.5% |
 
-- The panel is a sample of well-documented natural products (249/250 are in COCONUT), so it may overstate the weight
-  on natural-product signals. The hidden test also comes from biological extracts, which supports the direction but
-  not necessarily the size.
-- This measures the PubChem list on its own. The leaderboard effect depends on how many hidden-test answers are
-  missing from the pool, and on the promotion gate.
+On the hidden test, an answer that really is missing from the pool is, by construction, mostly *not* a COCONUT
+natural product. So these features cannot carry over, and any weight learned on them is an artifact. The popularity
+features (SIDs, PMIDs) are biased in the same direction, more mildly, because popular training compounds are also
+removed. The pipeline's own NP bonus of 1.0 already benefits from this leak in the replay.
 
-## Reproduce
+## Conclusion
 
-```bash
-kaggle datasets download dmitriigluzdov/casmi26-natural-product-panel-benchmark -f pubchem_candidates.parquet -p panel
-kaggle datasets download dmitriigluzdov/casmi26-natural-product-panel-benchmark -f pubchem_signals.parquet -p panel
-kaggle datasets download dmitriigluzdov/casmi26-natural-product-panel-benchmark -f panel_fpnet_scores.parquet -p panel
-FEATS=z,ls,lp,np_any,lotus,src1 python pubchem_rerank.py panel fold0_full
-```
+- Without the leaky features, the learned scorer is +0.018 MRR@25 with a confidence interval that includes zero
+  (13 molecules better, 10 worse). That is not strong enough to spend a submission on, and the remaining popularity
+  features share part of the bias.
+- **Lesson:** a validation set can leak through *how the scenario is simulated*, not only through the model. The
+  benchmark's "not in pool" replay removes the very population (natural products) that defines the answers. Checking
+  the class balance of each feature (answer vs non-answer) before trusting a learned weight caught it.
+- A clean version of this test needs answers that are truly absent from COCONUT. Such molecules are not in this panel.
