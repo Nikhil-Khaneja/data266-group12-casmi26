@@ -1,0 +1,18 @@
+fingerprint column: fold0_full; candidates 1,596,351; molecules with answer in window 246
+    rule  mrr25   top1
+       z 0.2924 0.1720
+  readme 0.9148 0.8960
+pipeline 0.9125 0.8880
+ learned 0.9536 0.9480
+learned - pipeline: +0.0410  95% CI [+0.0212, +0.0637]  better 20 / worse 2 molecules
+learned weights (mean ± sd over folds, raw feature units):
+   z       +6.328 ± 1.321
+   ls      -3.714 ± 1.492
+   lp      +1.959 ± 1.820
+   lpat    +0.990 ± 0.445
+   np_any  +25.980 ± 20.655
+   lotus   +30.038 ± 9.845
+   src1    +3.440 ± 0.975
+   plite   +14.303 ± 3.362
+   spec    +3.440 ± 0.975
+   samef   +8.902 ± 1.927

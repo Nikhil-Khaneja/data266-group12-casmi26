@@ -23,6 +23,7 @@ was attached to.
 | 06 | `06_e180x_tierb_off` | 2026-11-22 21:58 | 0.501 | Ablation: E180X tier B off (no change) |
 | 07 | `07_vnp_finishing` | 2026-11-27 03:11 | **0.509** | Virtual-NP stack + lossless finishing |
 | 08 | `08_vnp_finishing_npf` | 2026-11-27 03:11 | **0.509** | Same as 07 + NPF natural-product family prior |
+| 09 | `09_offline_pubchem_rescorer` | not submitted | offline | Learned PubChem-channel scorer: +0.037 MRR@25 on the NP panel (CV) |
 
 ## Architecture
 
@@ -95,6 +96,11 @@ natural-product likeness) and, in 08, NPF (a prior on which biosynthetic familie
 - **07, 08.** We added the lossless-finishing stage (with its snapshot refill pool) and the NPF prior to the 0.509
   virtual-natural-product notebook. No public notebook had combined these. Both scored 0.509, the same as the base, so
   these stages do not move the public score once the virtual tier is in.
+
+- **09 (offline).** We replaced the PubChem channel's hand-set prior with a learned listwise scorer and validated it on
+  the 250-molecule natural-product panel, using fold-safe fingerprint scores and molecule-grouped CV. It gained +0.037
+  MRR@25 (95% CI +0.016 to +0.059). It mainly learns that natural-product membership and LOTUS literature should
+  outweigh raw PubChem popularity. Details are in `09_offline_pubchem_rescorer/`.
 
 ## Credits
 
