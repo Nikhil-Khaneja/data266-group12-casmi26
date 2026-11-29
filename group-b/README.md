@@ -28,7 +28,8 @@ Track owners are proposed in `docs/TEAM_PLAN.md` section 2 and confirmed by Nikh
 ## Scoreboard (Kaggle public)
 | Best | Experiment | Date |
 |---|---|---|
-| 0.265 | NK-05: NK-04b x3 + library analog score (+0.015, inside the ±0.03 noise; below Nikhil's 0.300 bar) | 2026-11-27 |
+| 0.275 | NK-06: NK-05 + structure prior (post hoc; below Nikhil's 0.300 bar) | 2026-11-29 |
+| 0.265 | NK-05: NK-04b x3 + library analog score | 2026-11-27 |
 | 0.250 | NK-04b x3 ensemble, train + COCONUT pool (reference) | 2026-11-25 |
 
 Full history: [`docs/submissions.md`](docs/submissions.md). Leader about 0.55.

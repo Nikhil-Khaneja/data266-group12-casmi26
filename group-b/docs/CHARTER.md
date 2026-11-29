@@ -45,7 +45,7 @@
     proxy in `shared/proxy.py`, e.g. 75% of answers removed. No outside structures for now.)
 
 ## Status and open items
-- Kaggle scores so far (public, see docs/submissions.md): PM-00b 0.108, NK-01 0.126, NK-04b 0.250 (2026-11-25), NK-05 0.265 (best, 2026-11-27), unlogged team submission 0.137 (2026-11-26). Leader about 0.55. The gap is mostly hidden classes 2 and 3.
+- Kaggle scores so far (public, see docs/submissions.md): PM-00b 0.108, NK-01 0.126, NK-04b 0.250 (2026-11-25), NK-05 0.265 (2026-11-27), NK-06 0.275 (best, 2026-11-29), unlogged team submission 0.137 (2026-11-26). Leader about 0.55. The gap is mostly hidden classes 2 and 3.
 - **Team plan 2026-11-26: `docs/TEAM_PLAN.md`** (four independent tracks, common setup, timeline). Open decisions for Nikhil there: track owners, who submits (rule 3 vs the course asking each member to submit), whether rule 13's gate applies to members' first models.
 - DONE 2026-11-23: faculty answered yes to free public databases (PubChem, COCONUT) if the competition rules allow public external data. Rules 6 and 12 updated. Next: plan and build the larger candidate pool (docs/RULES_CHECK.md lists sources and licenses). Team merger and entry deadline 2026-12-07.
 - Kaggle team merge: DONE (confirmed by Nikhil, 2026-11-20).
