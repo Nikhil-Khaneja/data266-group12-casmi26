@@ -29,6 +29,7 @@ Track owners are proposed in `docs/TEAM_PLAN.md` section 2 and confirmed by Nikh
 | Best | Experiment | Date |
 |---|---|---|
 | 0.275 | NK-06: NK-05 + structure prior (post hoc; below Nikhil's 0.300 bar) | 2026-11-29 |
+| 0.262 | NK-07: NK-06 + PubChem doc prior + PubChem pool (offline gain did not carry over) | 2026-11-29 |
 | 0.265 | NK-05: NK-04b x3 + library analog score | 2026-11-27 |
 | 0.250 | NK-04b x3 ensemble, train + COCONUT pool (reference) | 2026-11-25 |
 

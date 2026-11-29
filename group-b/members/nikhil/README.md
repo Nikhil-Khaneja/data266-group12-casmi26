@@ -10,6 +10,7 @@ Also: final blend, submissions, report. Full plan: `docs/TEAM_PLAN.md` section 5
 | NK-04b | Peak-set transformer, 3 seeds, train + COCONUT pool | 0.250 | `kaggle/_nk03_main.py`, `kaggle/nk03/` |
 | NK-05 | NK-04b + spectral-library analog score | 0.265 | `kaggle/_nk05_main.py`, `kaggle/nk05/` |
 | NK-06 | NK-05 + structure prior (post hoc) | **0.275** (below the 0.300 bar) | notebook code arrives from the private repo with its PR |
+| NK-07 | NK-06 + PubChem doc prior + PubChem pool T=3 | 0.262 (offline +0.114 did not carry over) | notebook code arrives from the private repo with its PR |
 
 ## Analysed failures (write-up coming from the private repo)
 - STAGE2-03 and STAGE2-04: stage-2 re-ranker variants, both failed their one-time test (`gpu-dev` branch).
