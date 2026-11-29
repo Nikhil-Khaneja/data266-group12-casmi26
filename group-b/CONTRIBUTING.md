@@ -33,7 +33,7 @@ Changes to `shared/`, `tools/`, `final/` or the team docs: open an issue first, 
 
 ## 3. What counts as finished
 A model is ready for `main` when all of these are true:
-- [ ] `configs/<ID>.json` and `reports/<ID>.md` exist (made by `tools/new_experiment.py`), with the pre-registration written before the run.
+- [ ] `configs/<ID>.json` and `reports/<ID>.md` exist (made by `tools/new_experiment.py`), with the pre-registration written before any tuning (TEAM_PLAN 4.6), and the Val B look count stated.
 - [ ] A row in `docs/experiment_log.md`: what it is, settings, seeds.
 - [ ] Val A tautomer MRR@25, and the NP proxy at 0% and 75% removal (`shared/proxy.py`), all with `shared/metric.py`.
 - [ ] The code runs from a clean checkout with `members/<name>/requirements.txt` (pinned versions, fixed seeds).

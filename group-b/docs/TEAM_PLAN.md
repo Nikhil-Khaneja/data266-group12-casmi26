@@ -51,7 +51,12 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
    - Val A, tautomer MRR@25;
    - NP proxy (`shared/proxy.py`) at 0% and 75% removal, with the train + COCONUT pool;
    - for the model you submit, Val B once.
-6. **Write it down before you run it.** Before opening Val B, write in the experiment log what you will test and what counts as success. Choices made after seeing a result are labelled "post hoc". That is allowed if it is said openly.
+6. **Write it down before you run it** (tightened 2026-11-28 after NK-06).
+   - Pre-register **before any tuning or grid search**, not only before Val B: the objective, its weights, the baseline and the success rule go into section 1 of `reports/<ID>.md` (or the log row) first. Then run.
+   - **Val B budget:** at most **one look per submitted model**, after the pre-registration, and **never** to choose between variants. Each log row states how many Val B looks it used.
+   - **Track 1 has used its Val B looks** (NK-05, NK-06). Val B is frozen for Track 1; its last remaining use is the final-blend check (section 7).
+   - Anything chosen after seeing a result is labelled **post hoc** in the log. That is allowed if it is said openly (NK-06 is the example).
+   - Use Val A, the NP proxy and stress tests for decisions. If you think you need another held-out look, ask the manager first.
 7. **Prediction tables.** Write your outputs with `shared/predictions.py` (`write_predictions`): top 100 per molecule with `molecule_id, candidate, candidate_key, score, rank`. Keep them in `members/<name>/outputs/` (git-ignored). Per-molecule predictions never go in git.
 8. **External data and code.**
    - Free and public only, and **NIST is banned** by the host.

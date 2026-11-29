@@ -3,11 +3,11 @@
 Owner: <name> · Started: <YYYY-MM-DD> · Status: planned | running | done | failed (analysed)
 Config: `configs/<EXP-ID>.json` · Code: `src/` · Kaggle notebook: `kaggle/<EXP-ID>/` (if submitted)
 
-## 1. Pre-registration (write BEFORE running; do not edit afterwards)
+## 1. Pre-registration (write BEFORE any tuning, grid or run; do not edit afterwards)
 - **Hypothesis:** what you expect and why.
 - **Compared against:** baseline experiment ID and its numbers.
 - **Success means:** e.g. "Val A MRR@25 at least +0.01 over <ID> with 3 seeds, and NP proxy 75% not lower".
-- **Val B:** opened once, only for the version you submit.
+- **Val B:** at most one look, only for the version you submit, never to pick between variants (TEAM_PLAN 4.6).
 
 ## 2. Method
 Inputs, features, model, loss, training (epochs, batch, optimiser, seeds), candidate pool, scoring.
@@ -19,7 +19,7 @@ Anything external (data, weights, packages): name, version, licence, RULES_CHECK
 | Val A |  |  |  |  |  |
 | NP proxy 0% |  |  |  |  |  |
 | NP proxy 75% |  |  |  |  |  |
-| Val B (once) |  |  |  |  |  |
+| Val B (looks used: _) |  |  |  |  |  |
 | Kaggle public |  |  |  |  |  |
 
 Runtime: training ___ on ___ ; notebook inference ___ (CPU).
