@@ -1,0 +1,85 @@
+10.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.7s 3 0.00s - to python to disable frozen modules.
+10.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.6s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.6s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.6s 7 0.00s - to python to disable frozen modules.
+11.6s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+20.7s 9 data: /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra | EXP: D_hard_validation_fs12
+24.5s 10 train columns: ['adduct', 'ionization_mode', 'precursor_mz', 'collision_energy_ev', 'base_peak_intensity', 'normalized_smiles', 'inchikey14', 'molecular_formula', 'ingest_lib', 'precursor_error_ppm', 'num_peaks', 'instrument_type', 'row']
+24.5s 11 train spectra 2539608 | structures 275810 | 0.1 min
+86.6s 12 structures with parsable formula 275798 | 1.1 min
+91.3s 13 library spectra kept 1063360 | 1.2 min
+585.2s 14 library matrix (1063360, 100000) 23673368 | 9.4 min
+589.3s 15 train queries 4500 | val queries 250
+753.7s 16 train rows 299055 | 12.2 min
+760.5s 17 val rows 7048 | 12.3 min
+760.5s 18 37 features: ['cos_max', 'cos_mean', 'cos_same_max', 'cos_same_mean', 'ent_max', 'ent_mean', 'n_q_hit', 'has_spec', 'ppm', 'abs_ppm', 'log_nspec', 'n_libs', 'only_e180', 'in_np_lib', 'pool', 'nq', 'mass', 'gap_best', 'rank_ent', 'nl_max', 'cos_tims_max', 'cos_ce_max', 'nmatch_max', 'n_C', 'n_H', 'n_N', 'n_O', 'n_S', 'n_P', 'n_Cl', 'n_Br', 'n_F', 'dbe', 'o_c', 'h_c', 'n_c', 'halogen']
+767.0s 19 Hard validation rows: 7048 | 12.4 min
+793.4s 20 lambdarank top gain features:
+793.4s 21 has_spec        164216.861662
+793.4s 22 ent_max          69668.296247
+793.4s 23 nl_max           14743.856153
+793.4s 24 n_libs           14470.114643
+793.4s 25 gap_best         11894.102558
+793.4s 26 log_nspec        11493.570050
+793.4s 27 abs_ppm          10741.620322
+793.4s 28 cos_tims_max      9469.998969
+793.4s 29 nq                8556.150004
+793.4s 30 rank_ent          8209.192072
+793.4s 31 ppm               6762.466536
+793.4s 32 cos_max           5554.661461
+793.4s 33 mass              5460.511276
+793.4s 34 h_c               4338.754725
+793.4s 35 pool              4166.456318
+793.4s 36 dtype: float64
+793.4s 37 binary top gain features:
+793.4s 38 has_spec        121227.329381
+793.4s 39 ent_max          56370.684982
+793.4s 40 log_nspec        30149.103766
+793.4s 41 n_libs           26796.319389
+793.4s 42 gap_best         19303.514427
+793.4s 43 rank_ent         15830.580323
+793.4s 44 pool             15334.505776
+793.4s 45 abs_ppm          15313.092815
+793.4s 46 nq               15063.516817
+793.4s 47 cos_tims_max     10378.383757
+793.4s 48 ppm               6138.673883
+793.4s 49 o_c               3171.311182
+793.4s 50 n_c               2988.317445
+793.4s 51 nl_max            2851.041272
+793.4s 52 h_c               2323.116215
+793.4s 53 dtype: float64
+794.0s 54 VALIDATION SUMMARY
+794.0s 55 condition     method  n_queries  candidate_recall  hit_at_1  hit_at_25  mrr_at_25
+794.0s 56 standard  heuristic        250            1.0000    0.5640     0.9720     0.7013
+794.0s 57 standard lambdarank        250            1.0000    0.7200     1.0000     0.8312
+794.0s 58 standard     binary        250            1.0000    0.7280     1.0000     0.8306
+794.0s 59 hard  heuristic        250            1.0000    0.0520     0.7920     0.1873
+794.0s 60 hard lambdarank        250            1.0000    0.8840     1.0000     0.9375
+794.0s 61 hard     binary        250            1.0000    0.8120     1.0000     0.9010
+794.0s 62 ERROR COUNTS
+794.0s 63 error                 rank_1  rank_2_to_25  rank_over_25
+794.0s 64 condition method
+794.0s 65 hard      binary         203            47             0
+794.0s 66 heuristic       13           185            52
+794.0s 67 lambdarank     221            29             0
+794.0s 68 standard  binary         182            68             0
+794.0s 69 heuristic      141           102             7
+794.0s 70 lambdarank     180            70             0
+794.0s 71 Mean paired MRR change:
+794.0s 72 method
+794.0s 73 binary        0.070374
+794.0s 74 heuristic    -0.513994
+794.0s 75 lambdarank    0.106248
+794.0s 76 Name: hard_minus_standard, dtype: float64
+794.0s 77 Experiment D finished | 12.9 min
+801.2s 78 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+801.2s 79 cells[i][c] = re.sub('\\\\\|', '|', cell)
+801.5s 80 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+801.5s 81 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+802.5s 82 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+802.6s 83 [NbConvertApp] Writing 37824 bytes to __notebook__.ipynb
+806.1s 84 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+807.0s 85 [NbConvertApp] Writing 418453 bytes to __results__.html
