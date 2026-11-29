@@ -10,7 +10,7 @@ Every private Kaggle dataset the team uses, with its frozen version and checksum
 | `khanejanikhil/casmi26-external-pool` | v1 | Nikhil | everyone (Nikhil shares it with each Kaggle account) | COCONUT kept structures for the team pool (train 275,810 + COCONUT 445,103 = 720,913) | frozen |
 | `khanejanikhil/casmi26-nk03-weights` | current | Nikhil | Track 1 | NK-04b weights (3 seeds) + `nk03_config.json` | in use (NK-04b, NK-05, NK-06) |
 | `khanejanikhil/casmi26-wheels` | current | Nikhil | Track 1 | pinned wheels for the notebooks | in use |
-| `khanejanikhil/casmi26-pubchem-doc` | v1 | Nikhil (PM) | Track 1 only, until Nikhil and the manager decide otherwise | PubChem-derived only: documentation-count table + PubChem-side structure list (T = 3) | **on hold** 2026-11-29: rebuilt and checked; upload waits for the NK-07 parity re-run (below) |
+| `khanejanikhil/casmi26-pubchem-doc` | v1 | Nikhil (PM) | Track 1 only, until Nikhil and the manager decide otherwise | PubChem-derived only: documentation-count table + PubChem-side structure list (T = 3) | cleared for upload 2026-11-29 (parity re-run passed); Kaggle version number to be recorded |
 
 ## casmi26-pubchem-doc v1
 Source: NCBI PubChem FTP (CID-PMID, CID-Mass, CID-SMILES), downloaded 2026-11-28/29 on the GPU machine. Licence and NLM attribution: `docs/RULES_CHECK.md` (PubChem row). Build code: Nikhil's private repo, `gpu-dev` 6981248.
@@ -24,6 +24,6 @@ Source: NCBI PubChem FTP (CID-PMID, CID-Mass, CID-SMILES), downloaded 2026-11-28
 
 **Withdrawn before upload (2026-11-29):** the first `add_T3.parquet` (480,592 rows) excluded train and COCONUT keys. Subtracting it from the PubChem-side list would reveal which documented structures are in train, so it failed Kaggle 2.4b. It is not registered and must not be uploaded. The rebuild keeps only PubChem-side filters; the notebook drops keys already in the pool at run time. The upload folder holds exactly the 4 files above; the old file is deleted.
 
-**Parity:** dropping pool keys at run time adds 480,610 structures (480,593 with train RDKit tautomer keys) vs the pre-registered 480,592: a dedup-order difference of 18. The NK-07 evaluation is being re-run with this file; upload only if its objective holds.
+**Parity:** dropping pool keys at run time adds 480,610 structures (480,593 with train RDKit tautomer keys) vs the pre-registered 480,592: a dedup-order difference of 18. Re-run on the shipped pool (`gpu-dev` 4174451): pool 1,201,523; NK-07 vs NK-06 +0.1142 [0.0947, 0.1338], same as the first run; Enveda-180-only stress -0.064 (D) and -0.034 (T3), unchanged; Val B looks 0.
 
 With the rebuilt list, the Track 1 pool still grows from 720,913 to 1,201,505 structures (NK-07). The team pool stays at 720,913.
