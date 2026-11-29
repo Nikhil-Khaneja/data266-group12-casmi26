@@ -1,6 +1,6 @@
 # Kaggle Submission History
 
-Team limit: 5 submissions per day. PM records each one with a screenshot saved in `docs/screenshots/`.
+Team limit: 5 submissions per UTC day (resets 00:00 UTC). Every submission needs a submission-request issue first. PM records each one with a screenshot saved in `docs/screenshots/`.
 
 | # | Date | Experiment ID | File | Public score | Final candidate? | Evidence |
 |---|---|---|---|---|---|---|
@@ -12,6 +12,11 @@ Team limit: 5 submissions per day. PM records each one with a screenshot saved i
 | 6 | 2026-11-26 05:03 UTC | unknown (blank description; likely Manjot, owner to confirm and add an experiment-log row) | submission.csv | 0.137 | no | ref 58927680; not submitted by PM |
 | 7 | 2026-11-27 03:50 UTC | NK-05: NK-04b x3 + library analog (B 3.2), train + COCONUT pool | casmi26-nk05-infer v1 | 0.265 | candidate (below Nikhil's 0.300 bar, not counted as best) | ref 58980249; mode full, library ok, check_run OK, 0 problems, 917 s |
 | 8 | 2026-11-29 00:24 UTC | NK-06: NK-05 + structure prior (enveda-180-only -0.2, COCONUT +0.2) | casmi26-nk06-infer v1 | 0.275 | candidate (best so far; below Nikhil's 0.300 bar) | ref 59076331; mode full, library ok, prior ok, check_run OK, 0 problems, 971 s; QA PASS |
+| 9 | 2026-11-28 21:45 UTC (before row 8) | unknown (blank description; owner to confirm) | submission.csv | none shown (complete, no score: likely a scoring error) | no | ref 59070855; not submitted by PM; no submission-request issue |
+| 10 | 2026-11-29 06:02 UTC | SB-01: rule-based in-silico fragmentation scoring (Shibin, Track 2), train + COCONUT pool, tol 0.005, w 2.0 | submission.csv | 0.163 | no | ref 59087558; submitted by Shibin without a submission-request issue; no SB-01 report or experiment-log row yet |
+| 11 | 2026-11-29 06:35 UTC | unknown (blank description; owner to confirm) | submission.csv | none shown (complete, no score: likely a scoring error) | no | ref 59089048; not submitted by PM; no submission-request issue |
+| 12 | 2026-11-29 20:01 UTC | unknown (blank description; owner to confirm) | submission.csv | pending | no | ref 59120445; not submitted by PM; no submission-request issue |
+| 13 | 2026-11-29 20:21 UTC | NK-07: NK-06 + PubChem doc prior (D 0.2) + PubChem pool T=3 | casmi26-nk07-infer v1 | pending | candidate | ref 59121101; submitted by PM on Nikhil's go-ahead; mode full, check_run OK, 2,333 s, peak 7.2 GB, pool 1,201,523, Val B looks 0; 5th of 5 on UTC 11-29 (Kaggle: 0 remaining) |
 
 **Baseline for the course (G.6 Part B): NK-01, public score 0.126.** The mass-error sanity (PM-00b, 0.108) is the floor. Library-search baseline from the proposal is postponed (needs a decision on external data and the placeholder-test overlap).
 Screenshots of the two scoring errors are in the chat history; save new ones to `docs/screenshots/`.
