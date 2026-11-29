@@ -42,6 +42,7 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
    - Use the 10 ppm mass window over the same pool as the team: train structures (275,810) + COCONUT kept (445,103) = 720,913.
    - Masses for all ten adducts come from `shared/candidates.py`.
    - Nikhil shares the private Kaggle dataset `casmi26-external-pool` with your Kaggle account. Ask him.
+   - **Pool datasets are frozen** (rule 2026-11-28): `casmi26-external-pool` v1 is never re-versioned, because Kaggle notebooks take a dataset's latest version unless pinned. New structure sources (e.g. PubChem, if NK-07 shows a gain) ship as a **separate** private dataset; the manager announces its slug, version, structure count and SHA-256 before anyone uses it.
 3. **Split.** `shared/split.py`:
    - `assign_split` gives train/val. `val_part` gives Val A (tune on it as often as you like) and Val B (open **once**, at the end).
    - `fold5` is for out-of-fold work.
