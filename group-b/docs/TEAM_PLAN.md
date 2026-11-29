@@ -58,6 +58,7 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
    - **Track 1 has used its Val B looks** (NK-05, NK-06). Val B is frozen for Track 1; its last remaining use is the final-blend check (section 7).
    - Anything chosen after seeing a result is labelled **post hoc** in the log. That is allowed if it is said openly (NK-06 is the example).
    - Use Val A, the NP proxy and stress tests for decisions. If you think you need another held-out look, ask the manager first.
+   - **No submission on an NP-proxy-only gain** (added 2026-11-29 after NK-07: offline +0.114, Kaggle -0.013). The NP proxy's truths are heavily documented natural products (median about 700 PMIDs vs 4 on Val A), so it flatters popularity priors and big pools. A change earns a slot only with a **Val A gain whose 95% CI lower bound is above 0**, or a gain on a test built to mimic hidden classes 2/3. Submit one change at a time, so the public score can be read.
 7. **Prediction tables.** Write your outputs with `shared/predictions.py` (`write_predictions`): top 100 per molecule with `molecule_id, candidate, candidate_key, score, rank`. Keep them in `members/<name>/outputs/` (git-ignored). Per-molecule predictions never go in git.
 8. **External data and code.**
    - Free and public only, and **NIST is banned** by the host.
