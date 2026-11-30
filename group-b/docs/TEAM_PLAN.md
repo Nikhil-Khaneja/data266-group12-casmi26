@@ -28,7 +28,7 @@ Owners were matched to the proposal focus: Shibin to ranking and error analysis,
 
 | What | Number | Source |
 |---|---|---|
-| Best Kaggle public score | **0.250** (NK-04b, 3 seeds, train + COCONUT pool) | `docs/submissions.md` row 5 |
+| Best Kaggle public score | **0.286** (NK-08, 2026-11-30; trend 0.250 -> 0.265 -> 0.275 -> 0.286, each step inside the ±0.03 noise; NK-07 0.262 was the one step back) | `docs/submissions.md` row 15 |
 | Unlogged team submission, 2026-11-26 05:03 UTC (blank description; owner to add the row) | 0.137 | Kaggle Submissions tab, ref 58927680 |
 | Leader | about 0.55 | public leaderboard |
 | NK-05 library search, local, Val B | class 1-like 0.591 -> 0.789; class 2-like 0.483 -> 0.472 (no change) | `docs/experiment_log.md` NK-05 |
@@ -42,6 +42,7 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
    - Use the 10 ppm mass window over the same pool as the team: train structures (275,810) + COCONUT kept (445,103) = 720,913.
    - Masses for all ten adducts come from `shared/candidates.py`.
    - Nikhil shares the private Kaggle dataset `casmi26-external-pool` with your Kaggle account. Ask him.
+   - **Pool datasets are frozen** (rule 2026-11-28; register: `docs/datasets.md`): `casmi26-external-pool` v1 is never re-versioned, because Kaggle notebooks take a dataset's latest version unless pinned. New structure sources (e.g. PubChem, if NK-07 shows a gain) ship as a **separate** private dataset; the manager announces its slug, version, structure count and SHA-256 before anyone uses it.
 3. **Split.** `shared/split.py`:
    - `assign_split` gives train/val. `val_part` gives Val A (tune on it as often as you like) and Val B (open **once**, at the end).
    - `fold5` is for out-of-fold work.
@@ -51,7 +52,13 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
    - Val A, tautomer MRR@25;
    - NP proxy (`shared/proxy.py`) at 0% and 75% removal, with the train + COCONUT pool;
    - for the model you submit, Val B once.
-6. **Write it down before you run it.** Before opening Val B, write in the experiment log what you will test and what counts as success. Choices made after seeing a result are labelled "post hoc". That is allowed if it is said openly.
+6. **Write it down before you run it** (tightened 2026-11-28 after NK-06).
+   - Pre-register **before any tuning or grid search**, not only before Val B: the objective, its weights, the baseline and the success rule go into section 1 of `reports/<ID>.md` (or the log row) first. Then run.
+   - **Val B budget:** at most **one look per submitted model**, after the pre-registration, and **never** to choose between variants. Each log row states how many Val B looks it used.
+   - **Track 1 has used its Val B looks** (NK-05, NK-06). Val B is frozen for Track 1; its last remaining use is the final-blend check (section 7).
+   - Anything chosen after seeing a result is labelled **post hoc** in the log. That is allowed if it is said openly (NK-06 is the example).
+   - Use Val A, the NP proxy and stress tests for decisions. If you think you need another held-out look, ask the manager first.
+   - **No submission on an NP-proxy-only gain** (added 2026-11-29 after NK-07: offline +0.114, Kaggle -0.013). The NP proxy's truths are heavily documented natural products (median about 700 PMIDs vs 4 on Val A), so it flatters popularity priors and big pools. A change earns a slot only with a **Val A gain whose 95% CI lower bound is above 0**, or a gain on a test built to mimic hidden classes 2/3. Submit one change at a time, so the public score can be read.
 7. **Prediction tables.** Write your outputs with `shared/predictions.py` (`write_predictions`): top 100 per molecule with `molecule_id, candidate, candidate_key, score, rank`. Keep them in `members/<name>/outputs/` (git-ignored). Per-molecule predictions never go in git.
 8. **External data and code.**
    - Free and public only, and **NIST is banned** by the host.
@@ -65,9 +72,9 @@ What this tells every track: the gap to the leader is mostly **classes 2 and 3**
 ## 5. Track details
 
 ### Track 1: Nikhil (spectrum encoder + library search + re-ranker)
-- **Done:** NK-01 MLP (0.126), NK-04b peak transformer (0.250), NK-05 library search (QA passed, waiting for Kaggle).
+- **Done:** NK-01 MLP (0.126), NK-04b peak transformer (0.250), NK-05 library search (0.265, 2026-11-27).
 - **Next:**
-  1. Submit NK-05.
+  1. ~~Submit NK-05.~~ Done: 0.265 (2026-11-27).
   2. Build an origin-blind re-ranker: no features that reveal train vs COCONUT, single-origin training lists. Pre-register it and test it on a fresh split.
   3. If that fails, switch to a neural pair classifier.
   4. Build the final blend (section 7).

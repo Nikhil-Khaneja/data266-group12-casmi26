@@ -1,0 +1,20 @@
+{
+  "id": "khanejanikhil/casmi26-nk08-infer",
+  "title": "casmi26 nk08 infer",
+  "code_file": "notebook_nk08.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "khanejanikhil/casmi26-nk03-weights",
+    "khanejanikhil/casmi26-external-pool",
+    "khanejanikhil/casmi26-wheels",
+    "khanejanikhil/casmi26-pubchem-doc"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": []
+}
