@@ -14,6 +14,7 @@ account, plus a README describing the architecture behind them.
 | Folder | Member | Kaggle user |
 |--------|--------|-------------|
 | [`charvee/`](charvee/) | Charvee Saraiya | `charveesaraiya` |
+| [`yashashree/`](yashashree/) | Yashashree Shinde | `yashashreesshinde` |
 
 ## Team submission history
 
