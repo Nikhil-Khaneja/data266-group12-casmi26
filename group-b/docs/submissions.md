@@ -17,6 +17,8 @@ Team limit: 5 submissions per UTC day (resets 00:00 UTC). Every submission needs
 | 11 | 2026-11-29 06:35 UTC | Saket (marrusakethprudhvi): same casmi26-baseline version as row 9, resubmitted | submission.csv | scoring error: same unhandled rerun error | no | ref 59089048; no submission-request issue |
 | 12 | 2026-11-29 20:01 UTC | Saket (marrusakethprudhvi): notebook casmi26-msp-v1, blank description | submission.csv | 0.140 | no | ref 59120445; no submission-request issue |
 | 13 | 2026-11-29 20:21 UTC | NK-07: NK-06 + PubChem doc prior (D 0.2) + PubChem pool T=3 | casmi26-nk07-infer v1 | 0.262 | no (below NK-06 0.275) | ref 59121101; QA PASS; submitted by PM on Nikhil's go-ahead; mode full, check_run OK, 2,333 s, peak 7.2 GB, pool 1,201,523, Val B looks 0; 5th of 5 on UTC 11-29 (Kaggle: 0 remaining) |
+| 14 | 2026-11-30 00:38 UTC | Manjot (manjotkaur05): notebook enveda-casmi26-starter-notebook, blank description | submission.csv | pending | no | ref 59130694; no submission-request issue |
+| 15 | 2026-11-30 03:17 UTC | NK-08: NK-06 + PubChem doc prior D 0.1 (no pool addition) | casmi26-nk08-infer v1 | pending | candidate | ref 59136374; submitted by PM on Nikhil's go-ahead; mode full, doc_d 0.1, 0 added, pool 720,913, check_run OK, 1,385 s; QA PASS; Val B looks 0; 2nd of 5 on UTC 11-30 |
 
 **Baseline for the course (G.6 Part B): NK-01, public score 0.126.** The mass-error sanity (PM-00b, 0.108) is the floor. Library-search baseline from the proposal is postponed (needs a decision on external data and the placeholder-test overlap).
 Screenshots of the two scoring errors are in the chat history; save new ones to `docs/screenshots/`.
