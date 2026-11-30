@@ -1,0 +1,10 @@
+{
+ "params": {
+  "tol": 0.003,
+  "tol_index": 0,
+  "a": 1.0,
+  "b": 0.5,
+  "w": 5.0
+ },
+ "note": "bond-model coefficients are produced by src/sb02.py eval (Kaggle output sb02_model.json, not committed)"
+}
