@@ -1,0 +1,67 @@
+7.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s 3 0.00s - to python to disable frozen modules.
+7.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.5s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s 7 0.00s - to python to disable frozen modules.
+8.5s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.9s 9 rdkit wheels found: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp310-cp310-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp311-cp311-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']
+10.9s 10 installing rdkit: /usr/bin/python3 -m pip install -q --no-index --no-deps /kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+20.7s 11 rdkit 2026.03.3 | torch 2.11.0+cu130 | device cuda
+20.7s 12 /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+21.0s 13 [     10s] test (1213, 12) 400 molecules
+22.9s 14 [     12s] train rows 2539608
+26.4s 15 [     16s] timsTOF |ppm error|: median 0.98, 99.5% 4.93 -> MASS_PPM=5.0
+57.1s 16 [     46s] 400,000 rows
+91.8s 17 [     81s] 900,000 rows
+123.7s 18 [    113s] 1,400,000 rows
+143.7s 19 [    133s] 1,900,000 rows
+161.9s 20 [    151s] 2,400,000 rows
+167.3s 21 [    157s] spectra stored; median peaks 27.0
+167.4s 22 [    157s] fingerprints 0/275,810
+177.9s 23 [    167s] fingerprints 50,000/275,810
+188.7s 24 [    178s] fingerprints 100,000/275,810
+199.4s 25 [    189s] fingerprints 150,000/275,810
+210.4s 26 [    200s] fingerprints 200,000/275,810
+222.1s 27 [    211s] fingerprints 250,000/275,810
+228.5s 28 [    218s] 275810 structures with fingerprint and mass
+237.7s 29 [    227s] computing exact masses for 734,535 molecules in casmi_structure_atlas_v2.parquet
+456.8s 30 [    446s] bank /kaggle/input/datasets/prvsiyan/casmi-structure-atlas-v2/casmi_structure_atlas_v2.parquet: 734,535 molecules
+457.1s 31 [    447s] external candidates: 734,513
+457.5s 32 [    447s] train spectra 2417156 | val A molecules 250 | val B molecules 500 | held-out spectra 6783
+511.0s 33 [    500s] epoch 1/12 loss 0.0862
+558.7s 34 [    548s] epoch 2/12 loss 0.0651
+608.7s 35 [    598s] epoch 3/12 loss 0.0613
+660.1s 36 [    650s] epoch 4/12 loss 0.0592
+711.2s 37 [    701s] epoch 5/12 loss 0.0578
+762.2s 38 [    752s] epoch 6/12 loss 0.0568
+813.2s 39 [    803s] epoch 7/12 loss 0.0560
+864.2s 40 [    854s] epoch 8/12 loss 0.0554
+915.1s 41 [    905s] epoch 9/12 loss 0.0549
+966.1s 42 [    956s] epoch 10/12 loss 0.0546
+1017.1s 43 [   1007s] epoch 11/12 loss 0.0544
+1068.1s 44 [   1058s] epoch 12/12 loss 0.0543
+1071.2s 45 [   1061s] queries: {'B': 500, 'test': 400, 'A': 250}
+1071.3s 46 [   1061s] features 0/1150
+1077.3s 47 [   1067s] features 200/1150
+1082.5s 48 [   1072s] features 400/1150
+1091.3s 49 [   1081s] features 600/1150
+1096.2s 50 [   1086s] features 800/1150
+1099.9s 51 [   1089s] features 1000/1150
+1102.7s 52 [   1092s] features done
+1102.9s 53 A: 250 molecules, truth inside mass window: 99.6%
+1102.9s 54 B: 500 molecules, truth inside mass window: 99.8%
+1104.8s 55 best: MRR A=0.9205  B=0.4685  mean=0.6945
+1104.8s 56 {'lib': np.float32(1.0), 'fp_cos': np.float32(0.0), 'fp_tan': np.float32(0.4), 'fp_ll': np.float32(0.0), 'nlib': np.float32(0.0), 'ext_in': np.float32(0.0), 'ext_cnt': np.float32(0.0)}
+1104.8s 57 library only       A=0.9234  B=0.1338
+1104.8s 58 fingerprint only   A=0.6919  B=0.5467
+1144.1s 59 [   1133s] wrote /kaggle/working/submission.csv (400, 2)
+1149.7s 60 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1149.7s 61 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1149.9s 62 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1149.9s 63 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1150.8s 64 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1150.9s 65 [NbConvertApp] Writing 56968 bytes to __notebook__.ipynb
+1153.4s 66 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1154.1s 67 [NbConvertApp] Writing 501066 bytes to __results__.html
