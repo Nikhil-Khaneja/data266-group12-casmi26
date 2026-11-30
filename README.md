@@ -1,10 +1,10 @@
-# DATA 266 Group 12: Enveda CASMI 2026, molecule identification from mass spectra
+# GEN-AI-Group12: Enveda CASMI 2026, molecule identification from mass spectra (DATA 266)
 
 Kaggle competition: [Enveda CASMI 2026 – Molecule ID From Mass Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra).
 Task: given a molecule's MS/MS spectra, rank up to 25 candidate structures. Metric: MRR@25 on the InChIKey first block (tautomer-canonical).
 Code competition: notebook only, 9 h limit, no internet.
 
-Group 12 worked as two Kaggle teams, **Group A** (`GROUP_PROGRAMMING_12_a`) and **Group B** (`GROUP_PROGRAMMING_12_b`). This repo brings both teams' work together, with every member's original commit history.
+GEN-AI-Group12 worked as two Kaggle teams, **Group A** (`GROUP_PROGRAMMING_12_a`) and **Group B** (`GROUP_PROGRAMMING_12_b`). This repo brings both teams' work together, with every member's original commit history.
 
 ## Results at a glance
 
