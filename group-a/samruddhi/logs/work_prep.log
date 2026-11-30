@@ -1,0 +1,24 @@
+group 1/21: kept 94040/131072  13s
+group 2/21: kept 93431/131072  25s
+group 3/21: kept 93026/131072  37s
+group 4/21: kept 93149/131072  48s
+group 5/21: kept 93377/131072  58s
+group 6/21: kept 93417/131072  70s
+group 7/21: kept 93568/131072  80s
+group 8/21: kept 93616/131072  91s
+group 9/21: kept 98719/131072  103s
+group 10/21: kept 124103/131072  122s
+group 11/21: kept 118941/131072  132s
+group 12/21: kept 122680/131072  150s
+group 13/21: kept 120554/131072  154s
+group 14/21: kept 126607/131072  159s
+group 15/21: kept 126526/131072  163s
+group 16/21: kept 126767/131072  168s
+group 17/21: kept 108541/131072  171s
+group 18/21: kept 100053/131072  174s
+group 19/21: kept 98886/131072  178s
+group 20/21: kept 43846/48056  181s
+group 21/21: kept 1184/1184  181s
+269460 structures; computing fingerprints...
+ppm filter keeps 2009441/2065031 spectra (median ppm 0.79)
+done: 2009441 spectra, 269460 structures, 268145 with spectra, 198s

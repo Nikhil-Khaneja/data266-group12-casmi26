@@ -16,6 +16,7 @@ account, plus a README describing the architecture behind them.
 | [`charvee/`](charvee/) | Charvee Saraiya | `charveesaraiya` |
 | [`yashashree/`](yashashree/) | Yashashree Shinde | `yashashreesshinde` |
 | [`sree/`](sree/) | Sree Datta Bachampally | `sreedattabachampally` |
+| [`samruddhi/`](samruddhi/) | Samruddhi Suresh Chitnis | `samruddhi0211` |
 
 ## Team submission history
 
