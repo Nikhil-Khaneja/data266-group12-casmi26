@@ -6,11 +6,11 @@ Metric: MRR@25 on InChIKey-14. Code competition (notebook only, 9 h, internet of
 ## Repository layout
 | Path | What it is |
 |---|---|
-| `src/casmi_baseline.py` | Our baseline: mass-filtered library search with spectral-entropy similarity (CPU, competition data only). |
-| `notebooks/casmi26_g12_baseline_libsearch.ipynb` | The same baseline as a Kaggle notebook (File → Import Notebook, Internet off). |
-| `experiments/g12_overrides_expA.py` | Exp A for the public 0.509 pipeline: enable ExtLib2 + cross-adduct library matching. |
-| `experiments/g12_overrides_expB.py` | Exp B for the public 0.509 pipeline: neural weight on ranks 2-25 raised 0.75 → 1.0. |
-| `EXPERIMENT_LOG.md` | Every submission, what changed, and the result. |
+| `../src/casmi_baseline.py` | Our baseline: mass-filtered library search with spectral-entropy similarity (CPU, competition data only). |
+| `../notebooks/casmi26_g12_baseline_libsearch.ipynb` | The same baseline as a Kaggle notebook (File → Import Notebook, Internet off). |
+| `../experiments/g12_overrides_expA.py` | Exp A for the public 0.509 pipeline: enable ExtLib2 + cross-adduct library matching. |
+| `../experiments/g12_overrides_expB.py` | Exp B for the public 0.509 pipeline: neural weight on ranks 2-25 raised 0.75 → 1.0. |
+| `EXPERIMENT_LOG.md` (this folder) | Every submission, what changed, and the result. |
 
 ## Baseline method (src/casmi_baseline.py)
 1. Neutral mass of each test molecule from precursor m/z and adduct (median over its spectra).

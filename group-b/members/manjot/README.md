@@ -2,6 +2,12 @@
 
 **New here? Start with your kickoff note: [`docs/kickoff/manjot.md`](../../docs/kickoff/manjot.md).**
 
+## Work so far (moved here from the top-level `manjot/` folder on 2026-11-30)
+- **Overview and how to run:** [`reports/OVERVIEW.md`](reports/OVERVIEW.md)
+- **Experiment log:** [`reports/EXPERIMENT_LOG.md`](reports/EXPERIMENT_LOG.md)
+- **Own baseline (MK-00, Kaggle 0.137):** mass-filtered library search with spectral-entropy similarity, [`src/casmi_baseline.py`](src/casmi_baseline.py), notebook [`notebooks/casmi26_g12_baseline_libsearch.ipynb`](notebooks/casmi26_g12_baseline_libsearch.ipynb)
+- **Public-notebook experiments (Kaggle 0.509):** override cells for the public notebook `pablodiegoo/enveda-casmi26-starter-notebook` (not our model; credit it whenever the score is shown): [`experiments/`](experiments/)
+
 **Proposal focus (a hint only, you choose):** peak sequence models.
 **Track (proposed 2026-11-26, Nikhil confirms): Track 3: contrastive spectrum-molecule model.** Full plan, common setup, timeline and how to submit: **`docs/TEAM_PLAN.md`** (read it first, sections 4-6 and your track in section 5).
 **Your own models:** you build your own models end to end, solo. Do not copy Nikhil's pieces (peak transformer, library search, LightGBM re-ranker). The course needs 2-3 architectures from each member, each submitted to the leaderboard, with at least one failed approach analysed. Experiment IDs: MK-01, MK-02, ...
