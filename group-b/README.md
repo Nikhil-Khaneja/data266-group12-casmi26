@@ -28,6 +28,7 @@ Track owners are proposed in `docs/TEAM_PLAN.md` section 2 and confirmed by Nikh
 ## Scoreboard (Kaggle public)
 | Best | Experiment | Date |
 |---|---|---|
+| 0.286 | NK-08: NK-06 + weak PubChem doc prior (D 0.1, no pool addition; best) | 2026-11-30 |
 | 0.275 | NK-06: NK-05 + structure prior (post hoc; below Nikhil's 0.300 bar) | 2026-11-29 |
 | 0.262 | NK-07: NK-06 + PubChem doc prior + PubChem pool (offline gain did not carry over) | 2026-11-29 |
 | 0.265 | NK-05: NK-04b x3 + library analog score | 2026-11-27 |

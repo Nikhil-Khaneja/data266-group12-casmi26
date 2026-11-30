@@ -28,7 +28,7 @@ Owners were matched to the proposal focus: Shibin to ranking and error analysis,
 
 | What | Number | Source |
 |---|---|---|
-| Best Kaggle public score | **0.275** (NK-06, 2026-11-29; trend 0.250 -> 0.265 -> 0.275, each step inside the ±0.03 noise) | `docs/submissions.md` row 8 |
+| Best Kaggle public score | **0.286** (NK-08, 2026-11-30; trend 0.250 -> 0.265 -> 0.275 -> 0.286, each step inside the ±0.03 noise; NK-07 0.262 was the one step back) | `docs/submissions.md` row 15 |
 | Unlogged team submission, 2026-11-26 05:03 UTC (blank description; owner to add the row) | 0.137 | Kaggle Submissions tab, ref 58927680 |
 | Leader | about 0.55 | public leaderboard |
 | NK-05 library search, local, Val B | class 1-like 0.591 -> 0.789; class 2-like 0.483 -> 0.472 (no change) | `docs/experiment_log.md` NK-05 |

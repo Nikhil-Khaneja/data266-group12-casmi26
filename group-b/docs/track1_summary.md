@@ -1,6 +1,6 @@
 # Track 1 (Nikhil): summary for the report and presentation
 
-Frozen 2026-11-29 (Track 1: no further models; team code freeze 2:00 AM Pacific 2026-11-30). **Final Track 1 model: NK-06, public score 0.275** (casmi26-nk06-infer v1, ref 59076331).
+Frozen 2026-11-30 (team code freeze 2:00 AM Pacific). **Final Track 1 models: NK-08, public 0.286 (casmi26-nk08-infer v1, ref 59136374), and NK-06, 0.275 (ref 59076331) as a hedge.**
 Metric: MRR@25 on the tautomer-canonical InChIKey14. Public LB noise is about ±0.03 (about 400 hidden molecules).
 
 ## Approach
@@ -15,6 +15,7 @@ Spectrum → predicted molecular fingerprint → rank candidate structures in a 
 | NK-05 | + library analog search: similarity to the train library molecules whose spectra best match the query (weight 3.2) | 0.265 |
 | **NK-06** | + structure prior: −0.2 for train structures seen only in the synthetic enveda-180 library, +0.2 for COCONUT natural products | **0.275** |
 | NK-07 | + PubChem documentation prior (0.2·log10(1+PubMed count)) + 480,610 documented PubChem structures | 0.262 |
+| **NK-08** | NK-06 + weak PubChem documentation prior (0.1·log10(1+PubMed count)), no pool addition; chosen on Val A only | **0.286** |
 
 ## What did not work (and why it matters)
 
