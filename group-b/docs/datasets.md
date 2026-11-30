@@ -8,9 +8,9 @@ Every private Kaggle dataset the team uses, with its frozen version and checksum
 | Slug | Version | Owner | Who may use it | Contents | Status |
 |---|---|---|---|---|---|
 | `khanejanikhil/casmi26-external-pool` | v1 | Nikhil | everyone (Nikhil shares it with each Kaggle account) | COCONUT kept structures for the team pool (train 275,810 + COCONUT 445,103 = 720,913) | frozen |
-| `khanejanikhil/casmi26-nk03-weights` | current | Nikhil | Track 1 | NK-04b weights (3 seeds) + `nk03_config.json` | in use (NK-04b, NK-05, NK-06) |
+| `khanejanikhil/casmi26-nk03-weights` | current | Nikhil | Track 1 | NK-04b weights (3 seeds) + `nk03_config.json` | in use (NK-04b, NK-05, NK-06, NK-07, NK-08) |
 | `khanejanikhil/casmi26-wheels` | current | Nikhil | Track 1 | pinned wheels for the notebooks | in use |
-| `khanejanikhil/casmi26-pubchem-doc` | v1 | Nikhil (PM) | Track 1 only, until Nikhil and the manager decide otherwise | PubChem-derived only: documentation-count table + PubChem-side structure list (T = 3) | **frozen** v1, created 2026-11-29 (Kaggle dataset id 13799580, private, 4 files; sizes match the register, hashes re-checked before upload) |
+| `khanejanikhil/casmi26-pubchem-doc` | v1 | Nikhil (PM) | Track 1 only, until Nikhil and the manager decide otherwise | PubChem-derived only: documentation-count table + PubChem-side structure list (T = 3) | **frozen** v1, created 2026-11-29 (Kaggle dataset id 13799580, private, 4 files; sizes match the register, hashes re-checked before upload); used by NK-07 and NK-08 (NK-08 uses doc.parquet only) |
 
 ## casmi26-pubchem-doc v1
 Source: NCBI PubChem FTP (CID-PMID, CID-Mass, CID-SMILES), downloaded 2026-11-28/29 on the GPU machine. Licence and NLM attribution: `docs/RULES_CHECK.md` (PubChem row). Build code: Nikhil's private repo, `gpu-dev` 6981248.
