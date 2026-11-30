@@ -34,7 +34,6 @@ Additions on top of the models:
 | v2 | [`submissions/01_model_a`](submissions/01_model_a) | Model A, training structures as candidates | 0.118 |
 | v3 | [`submissions/02_library_fusion`](submissions/02_library_fusion) | + gated library search (τ = 0.5) | 0.138 |
 | v4 | [`submissions/03_coconut_pool`](submissions/03_coconut_pool) | + COCONUT candidate pool | **0.204** |
-| v5 | [`submissions/04_ensemble_a_c`](submissions/04_ensemble_a_c) | ensemble Model A + Model C, τ = 0.4 | pending |
 
 ### Validation (250 held-out `enveda-np-examples` molecules, timsTOF)
 
@@ -69,7 +68,3 @@ Full details, including the failed approach, in [`EXPERIMENT_LOG.md`](EXPERIMENT
 `pool_eval.py`. Paths assume the original local layout (`member6_contrastive/`, `member6_boost/`, `Data/`).
 Weights and embeddings are in the Kaggle datasets `casmi-contrastive-m6`, `casmi-m6-coconut`, `casmi-m6-modelc`
 (too large for GitHub).
-
-### Limitations
-- Candidates come only from training structures and COCONUT; novel (class 3) molecules cannot be found.
-- 1 Da binning discards the high mass accuracy of the fragments; a peak-level transformer is the next step.
