@@ -1,0 +1,74 @@
+7.0s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.0s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.0s 3 0.00s - to python to disable frozen modules.
+7.0s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.6s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.6s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.6s 7 0.00s - to python to disable frozen modules.
+7.6s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+737.4s 9 data: /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra | EXP: F_adaptive_fs12
+737.4s 10 train columns: ['adduct', 'ionization_mode', 'precursor_mz', 'collision_energy_ev', 'base_peak_intensity', 'normalized_smiles', 'inchikey14', 'molecular_formula', 'ingest_lib', 'precursor_error_ppm', 'num_peaks', 'instrument_type', 'row']
+737.4s 11 train spectra 2539608 | structures 275810 | 0.0 min
+737.4s 12 structures with parsable formula 275798 | 1.0 min
+737.4s 13 library spectra kept 1063360 | 1.1 min
+737.4s 14 library matrix (1063360, 100000) 23673894 | 7.7 min
+737.4s 15 train queries 4500 | val queries 250
+737.4s 16 source_holdout train rows 299059 val rows 7048 | 9.8 min
+737.4s 17 Features: {'full': 37, 'no_has_spec': 36, 'no_reference_priors': 32}
+737.4s 18 F standalone source-holdout MRR@25 0.8123795093795094
+737.4s 19 F standalone random-mask MRR@25 0.5835568114891644
+737.4s 20 F scored 42673 candidates across 400 molecules
+737.4s 21 
+737.4s 22 F PRECOMPUTE {"status": "ready"}
+737.7s 23 8 modules and the pinned pipeline source ready (0.37 MB)
+737.8s 24 Fragment source: eeacdcf0afb1
+742.5s 25 BUNDLE FALLBACK candidates 1
+742.5s 26 в–¶ Official RDKit wheel
+745.1s 27 Official-metric RDKit: 2026.03.3
+745.1s 28 done in 3 s
+745.3s 29 OURS BUNDLE READY: ['config.json', 'config_used.json', 'features.py', 'final_model.pt', 'model.py'] from /kaggle/input/notebooks/popwenman/casmi26-scorer-train-v80/casmi_spectrum_model_ours_v80
+745.3s 30 Fast commit: unique dummy SMILES written cleanly; scoring rerun runs full pipeline.
+745.4s 31 SUBMISSION READY: /kaggle/working/submission.csv rows 400 control sample (fast commit)
+745.4s 32 EXPERIMENT: {"status": "skipped_fast_commit"}
+745.4s 33 Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py
+746.8s 34 SUBMISSION READY: /kaggle/working/submission.csv molecules 400 provenance {'status': 'disabled in this experiment'}
+746.8s 35 V8 MASS | mass prior {"status": "off: no pipeline answer in this run"}
+746.9s 36 SUBMISSION READY: /kaggle/working/submission.csv molecules 400 MERGE {"status": "skipped_fast_commit"}
+747.0s 37 SUBMISSION READY: /kaggle/working/submission.csv molecules 400 | V8 MASS | mass lead {"status": "off: no mass table"} | RR {"status": "off in this preset"}
+747.1s 38 [n035net] {'version': 'L1-1.1.0', 'arm': 'D', 'lock1': True, 'lambda_value': 0.35, 'cap_s': 1800.0, 'status': 'fast commit: original bytes kept', 'elapsed_s': 1.5115999985937378e-05}
+757.1s 39 [apex-extlib] Loading Takumu Hata extlib from /kaggle/input/datasets/taeyangg4/casmi26-extlib-gnps-full/ext_meta.parquet...
+757.3s 40 [apex-extlib] dropped 117 NIST-derived rows
+778.4s 41 [apex-extlib] Loaded 198464 reference spectra from Source A.
+780.1s 42 [apex-extlib] Loading MassBank harmonized from /kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/spectra.parquet...
+782.8s 43 [apex-extlib] Total references after Source B: 322624 spectra.
+787.6s 44 [apex-extlib] SUCCESS: 0 library matches (TAU=0.8, K=4), 0 Rank-1 promotions applied in 39.9s. tier2 hits 0, moved 0, mass rejected 0.
+787.6s 45 Fast commit: skipping layer audit plot.
+998.1s 46 [p5tail] {"status": "fast commit: self-test and selection only, submission.csv unchanged", "rdkit": "2026.03.3", "fr3to25_status": null, "selftest": "passed", "rerun": {"molecules": 12, "new_rows": 104, "parents_changed": 12, "n_err": 0, "is_rerun": false, "dev": "cuda", "wall_s": 206.0, "timings": {"2": 0.0, "3": 2.5, "4": 0.0, "5": 9.2, "6": 0.6, "9": 0.2, "12": 2.7, "14": 0.0, "16": 0.7, "18": 0.5, "20": 0.1, "21": 0.0, "22": 0.0, "23": 0.0, "24": 0.0, "25": 0.0, "26": 23.0, "27": 0.0, "29": 0.0, "30": 0.0, "31": 0.0, "33": 0.0, "35": 0.0, "36": 87.9, "37": 18.7, "38": 0.0, "39": 56.0}}, "counts": null, "selection": {"molecules": 12, "with_rerun": 12, "new_rows": 104, "parents_changed": 12, "molecules_changed": 10, "inserted": 49, "inserted_rank3": 0, "inserted_rank4_10": 13, "inserted_rank11_25": 36, "max_inserted": 11, "identities": 238}, "total_s": 210.4, "exception": null}
+1005.5s 47 [fr3to25] {"status": "fast commit: dry run only, submission.csv unchanged", "w": 3.0, "keep": 2, "n_models": 1, "counts": null, "dry_counts": {"feature_errors": 0, "scored": 20, "seconds": 0.7}, "total_s": 7.2, "exception": null}
+1013.9s 48 [aprior] commit dry run ok: {"train_molecules": 3000, "label_rates": [0.925, 0.377, 0.059, 0.057], "engine": "lightgbm", "train_s": 6.2} | 20 molecules scored | 8.4 s
+1040.4s 49 [uniq] commit dry run ok: self-test passed | queries 400 | references for 292 of 300 keys | 100 pairs scored | 26.4 s
+1050.8s 50 [uniq] fingerprint runner dry run ok: {'molecules': 6, 'no_logits': 0, 'no_window': 0, 'seconds': 5.2, 'models': 3, 'wall_s': 8.3}
+1069.3s 51 [npx] commit dry run ok: {"train": 8000, "auc_holdout": 1.0, "np_examples": 250, "np_examples_median_p": 1.0, "np_examples_share_p_gt_0_5": 0.912, "train_s": 17.8, "gate_ok": true, "table_keys": 483105} | 18.4 s
+1071.3s 52 [e180x] commit dry run ok: {"e180": 182941, "other": 95157, "natural": 483364, "tier_a": 209849, "tier_b": 26418, "common_exempt": 13153, "solo_to_a": 27753, "tables": ["pool_meta", "natural_products"], "sets_s": 1.8} | 40 sample lists re-ordered | 1.9 s
+1071.3s 53 [axv] mode gate | APRIOR models commit dry run
+1077.3s 54 [vt] scorers [['/kaggle/input/datasets/bgunshui/casmi26-scorer-v2-model/final_model.pt', 0.125], ['/kaggle/input/datasets/ishankarnick/casmi-scorer-x1full/final_model.pt', 0.375]]
+1079.1s 55 [vt] prior /kaggle/input/datasets/ishankarnick/casmi26-vtlp/vt_lp_e1.npy
+1079.1s 56 [vt] session 0.30 h, overlay budget 6000 s
+1090.0s 57 [vt] logits for 12 molecules 9s on cpu
+1148.8s 58 [vt]   virtual tier 12/12 68s
+1149.5s 59 [vt] neural rerank 12/12 molecules, top-1 changed 6, 2 scorers, 1s on cpu
+1149.5s 60 [vt] vt_runner done 12 failed 0 window median 2786 mean 2961 max 7040 68s
+1150.9s 61 [axv] gate {'molecules': 12, 'scored': 12, 'rank1_changed': 0, 'lists_changed': 0, 'errors': 0}
+1150.9s 62 VT OVERLAY {'mode': 'score', 'c': 1.0, 'c1': 1.25, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True} molecules 12/400 merge failures 0 changed 12 | window median 2786 max 7040 | first insert at rank 1: 0, 2-5: 12, 6+: 0, none: 0 | 79s
+1151.0s 63 [ours finish] {"status": "skipped: no pipeline answer in this run"}
+1151.1s 64 EXPERIMENT F REPORT {"worker": {"status": "ready"}, "status": "fast commit: worker and policy tests passed; format example unchanged", "policy": "adaptive spectral agreement; gated rank1"}
+1155.9s 65 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1155.9s 66 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1156.0s 67 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1156.0s 68 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1156.8s 69 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1156.9s 70 [NbConvertApp] Writing 1142099 bytes to __notebook__.ipynb
+1159.5s 71 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1161.1s 72 [NbConvertApp] Support files will be in __results___files/
+1161.1s 73 [NbConvertApp] Making directory __results___files
+1161.1s 74 [NbConvertApp] Writing 2563654 bytes to __results__.html

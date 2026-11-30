@@ -1,0 +1,18 @@
+fingerprint column: fpnet_score; candidates 1,596,351; molecules with answer in window 246
+    rule  mrr25   top1
+       z 0.5115 0.4000
+  readme 0.9550 0.9440
+pipeline 0.9589 0.9520
+ learned 0.9642 0.9600
+learned - pipeline: +0.0052  95% CI [-0.0077, +0.0202]  better 4 / worse 4 molecules
+learned weights (mean ± sd over folds, raw feature units):
+   z       +8.654 ± 2.293
+   ls      -2.431 ± 2.731
+   lp      +35.078 ± 15.542
+   lpat    +5.069 ± 3.115
+   np_any  +812.285 ± 477.312
+   lotus   +333.250 ± 135.519
+   src1    +36.257 ± 22.563
+   plite   +79.470 ± 68.326
+   spec    +36.257 ± 22.563
+   samef   +11.766 ± 4.152

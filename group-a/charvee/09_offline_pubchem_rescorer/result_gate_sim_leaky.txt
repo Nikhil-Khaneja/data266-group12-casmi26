@@ -1,0 +1,9 @@
+pipeline weights (0.15, 0.5, 1.0, 0.5): channel MRR 0.3172 | promotions 30 (correct 30)
+CV-chosen weights:            channel MRR 0.9810   per-fold choices [(0.4, 0.5, 10.0, 0.5), (0.4, 0.5, 10.0, 0.5), (0.4, 0.5, 10.0, 0.5), (0.4, 0.5, 6.0, 2.0), (0.4, 0.5, 10.0, 0.5)]
+  delta +0.6638  95% CI [+0.6320, +0.6958]  better 216 worse 0
+final weights (0.4, 0.5, 10.0, 0.5): channel MRR 0.9840 | promotions 246 (correct 246, wrong 0)
+   gate S>6 pop>=5: MRR 0.9840 promotions 246 correct 246 wrong 0
+   gate S>6 pop>=8: MRR 0.9840 promotions 246 correct 246 wrong 0
+   gate S>8 pop>=8: MRR 0.9750 promotions 243 correct 243 wrong 0
+   gate S>10 pop>=10: MRR 0.8610 promotions 205 correct 205 wrong 0
+   gate S>12 pop>=12: MRR 0.6390 promotions 131 correct 131 wrong 0

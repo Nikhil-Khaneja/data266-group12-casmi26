@@ -1,0 +1,86 @@
+12.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+12.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+12.9s 3 0.00s - to python to disable frozen modules.
+12.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.8s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+13.8s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+13.8s 7 0.00s - to python to disable frozen modules.
+13.8s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+17.6s 9 rdkit wheels found: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp310-cp310-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp311-cp311-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']
+17.6s 10 installing rdkit: /usr/bin/python3 -m pip install -q --no-index --no-deps /kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+34.6s 11 rdkit 2026.03.3 | torch 2.11.0+cu130 | device cuda
+34.6s 12 /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra
+35.2s 13 [     18s] test (1213, 12) 400 molecules
+37.5s 14 [     20s] train rows 2539608
+41.7s 15 [     25s] timsTOF |ppm error|: median 0.98, 99.5% 4.93 -> MASS_PPM=5.0
+73.7s 16 [     57s] 400,000 rows
+105.7s 17 [     89s] 900,000 rows
+136.1s 18 [    119s] 1,400,000 rows
+159.4s 19 [    142s] 1,900,000 rows
+181.1s 20 [    164s] 2,400,000 rows
+187.7s 21 [    170s] spectra stored; median peaks 27.0
+187.8s 22 [    171s] fingerprints 0/275,810
+200.1s 23 [    183s] fingerprints 50,000/275,810
+212.5s 24 [    195s] fingerprints 100,000/275,810
+224.8s 25 [    208s] fingerprints 150,000/275,810
+237.5s 26 [    220s] fingerprints 200,000/275,810
+251.1s 27 [    234s] fingerprints 250,000/275,810
+258.6s 28 [    241s] 275810 structures with fingerprint and mass
+260.5s 29 [    243s] bank /kaggle/input/datasets/xjoannax88/casmi-coconut-candidates/coconut_structures.parquet: 491,579 molecules
+260.8s 30 [    244s] external candidates: 491,579
+261.2s 31 [    244s] train spectra 2401442 | val A molecules 250 | val B molecules 1500 | held-out spectra 24401
+319.2s 32 [    302s] epoch 1/25 loss 0.0885
+369.4s 33 [    352s] epoch 2/25 loss 0.0662
+420.1s 34 [    403s] epoch 3/25 loss 0.0618
+471.0s 35 [    454s] epoch 4/25 loss 0.0595
+521.8s 36 [    505s] epoch 5/25 loss 0.0581
+572.6s 37 [    555s] epoch 6/25 loss 0.0571
+623.5s 38 [    606s] epoch 7/25 loss 0.0563
+674.4s 39 [    657s] epoch 8/25 loss 0.0557
+725.3s 40 [    708s] epoch 9/25 loss 0.0552
+776.1s 41 [    759s] epoch 10/25 loss 0.0547
+826.9s 42 [    810s] epoch 11/25 loss 0.0543
+877.8s 43 [    861s] epoch 12/25 loss 0.0540
+928.5s 44 [    911s] epoch 13/25 loss 0.0536
+979.3s 45 [    962s] epoch 14/25 loss 0.0534
+1030.2s 46 [   1013s] epoch 15/25 loss 0.0531
+1081.2s 47 [   1064s] epoch 16/25 loss 0.0529
+1132.1s 48 [   1115s] epoch 17/25 loss 0.0527
+1183.0s 49 [   1166s] epoch 18/25 loss 0.0525
+1233.9s 50 [   1217s] epoch 19/25 loss 0.0523
+1284.7s 51 [   1268s] epoch 20/25 loss 0.0522
+1335.5s 52 [   1318s] epoch 21/25 loss 0.0521
+1386.2s 53 [   1369s] epoch 22/25 loss 0.0520
+1436.9s 54 [   1420s] epoch 23/25 loss 0.0519
+1487.6s 55 [   1470s] epoch 24/25 loss 0.0519
+1538.4s 56 [   1521s] epoch 25/25 loss 0.0519
+1544.6s 57 [   1527s] queries: {'B': 1500, 'test': 400, 'A': 250}
+1544.7s 58 [   1528s] features 0/2150
+1554.0s 59 [   1537s] features 200/2150
+1561.8s 60 [   1545s] features 400/2150
+1574.1s 61 [   1557s] features 600/2150
+1583.1s 62 [   1566s] features 800/2150
+1587.9s 63 [   1571s] features 1000/2150
+1594.2s 64 [   1577s] features 1200/2150
+1600.9s 65 [   1584s] features 1400/2150
+1607.7s 66 [   1591s] features 1600/2150
+1613.7s 67 [   1597s] features 1800/2150
+1618.8s 68 [   1602s] features 2000/2150
+1623.8s 69 [   1607s] features done
+1624.0s 70 A: 250 molecules, truth inside mass window: 99.6%
+1624.0s 71 B: 1500 molecules, truth inside mass window: 99.5%
+1647.7s 72 grid best: MRR A=0.8883  B=0.5561  mean=0.7222
+1647.7s 73 {'lib': np.float32(0.5), 'fp_cos': np.float32(0.0), 'fp_tan': np.float32(0.2), 'fp_ll': np.float32(0.0), 'nlib': np.float32(0.05), 'ext_in': np.float32(0.3), 'ext_cnt': np.float32(0.0)}
+1647.7s 74 library only       A=0.9234  B=0.1332
+1647.7s 75 fingerprint only   A=0.6635  B=0.5372
+1677.4s 76 ranker (5-fold out-of-fold): MRR A=0.8672  B=0.7131  mean=0.7901
+1681.4s 77 -> using the ranker
+1736.1s 78 [   1719s] wrote /kaggle/working/submission.csv (400, 2)
+1743.1s 79 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1743.1s 80 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1743.3s 81 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1743.3s 82 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1744.5s 83 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1744.6s 84 [NbConvertApp] Writing 62385 bytes to __notebook__.ipynb
+1747.9s 85 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1748.8s 86 [NbConvertApp] Writing 525004 bytes to __results__.html
