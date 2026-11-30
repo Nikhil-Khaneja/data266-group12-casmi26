@@ -1,0 +1,197 @@
+2026-11-29 20:55:28,912 | STAGE: startup
+2026-11-29 20:55:28,941 | STAGE: dependencies
+2026-11-29 20:55:29,071 | Found 2 local wheel files; interpreter=3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+2026-11-29 20:55:32,766 | Offline install rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl:
+Processing /kaggle/input/datasets/marrusakethprudhvi/casmi-msp-dataset/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl
+Installing collected packages: rdkit
+Successfully installed rdkit-2026.3.3
+
+2026-11-29 20:55:37,206 | Package versions: {'python': '3.13.18', 'numpy': '2.1.3', 'pandas': '2.3.3', 'pyarrow': '23.0.1', 'numba': '0.61.2', 'rdkit': '2026.03.3'}
+2026-11-29 20:55:37,220 | STAGE: configuration
+2026-11-29 20:55:37,222 | Experiment B0_streaming_spectral_library_offline_v3 | mode=submit | CPU retrieval
+2026-11-29 20:55:37,223 | Configuration: {'batch_size': 16384, 'precursor_ppm': 30.0, 'precursor_abs_da': 0.01, 'fragment_tolerance_da': 0.02, 'relative_intensity_floor': 0.01, 'max_peaks': 128, 'max_candidates_per_spectrum': 100, 'fallback_candidates_per_spectrum': 50, 'nearest_rows_per_batch': 64, 'max_weight': 0.7, 'top_k': 25, 'smoke_training_rows': 50000}
+2026-11-29 20:55:37,264 | STAGE: data_loading
+2026-11-29 20:55:37,348 | train: 2539608 rows
+2026-11-29 20:55:37,349 | test: 1213 rows
+2026-11-29 20:55:37,768 | Current test: 1213 spectra / 400 molecules
+2026-11-29 20:55:37,825 | STAGE: matching_setup
+2026-11-29 20:55:40,110 | Matcher ready; numba_enabled=True
+2026-11-29 20:55:40,141 | STAGE: retrieval
+2026-11-29 20:55:46,501 | Batch 1 | scanned 16,384 rows | 7,797 spectral comparisons | 0.11 min
+2026-11-29 20:55:47,157 | Batch 2 | scanned 32,768 rows | 16,964 spectral comparisons | 0.12 min
+2026-11-29 20:55:47,833 | Batch 3 | scanned 49,152 rows | 25,637 spectral comparisons | 0.13 min
+2026-11-29 20:55:48,500 | Batch 4 | scanned 65,536 rows | 34,411 spectral comparisons | 0.14 min
+2026-11-29 20:55:49,164 | Batch 5 | scanned 81,920 rows | 43,407 spectral comparisons | 0.15 min
+2026-11-29 20:55:49,834 | Batch 6 | scanned 98,304 rows | 52,381 spectral comparisons | 0.16 min
+2026-11-29 20:55:50,499 | Batch 7 | scanned 114,688 rows | 61,401 spectral comparisons | 0.17 min
+2026-11-29 20:55:51,172 | Batch 8 | scanned 131,072 rows | 70,605 spectral comparisons | 0.18 min
+2026-11-29 20:55:54,931 | Batch 9 | scanned 147,456 rows | 80,274 spectral comparisons | 0.25 min
+2026-11-29 20:55:55,586 | Batch 10 | scanned 163,840 rows | 89,368 spectral comparisons | 0.26 min
+2026-11-29 20:55:56,265 | Batch 11 | scanned 180,224 rows | 98,133 spectral comparisons | 0.27 min
+2026-11-29 20:55:56,955 | Batch 12 | scanned 196,608 rows | 107,105 spectral comparisons | 0.28 min
+2026-11-29 20:55:57,644 | Batch 13 | scanned 212,992 rows | 116,260 spectral comparisons | 0.29 min
+2026-11-29 20:55:58,316 | Batch 14 | scanned 229,376 rows | 125,743 spectral comparisons | 0.30 min
+2026-11-29 20:55:58,988 | Batch 15 | scanned 245,760 rows | 135,172 spectral comparisons | 0.31 min
+2026-11-29 20:55:59,658 | Batch 16 | scanned 262,144 rows | 143,891 spectral comparisons | 0.33 min
+2026-11-29 20:56:03,288 | Batch 17 | scanned 278,528 rows | 153,048 spectral comparisons | 0.39 min
+2026-11-29 20:56:04,004 | Batch 18 | scanned 294,912 rows | 162,184 spectral comparisons | 0.40 min
+2026-11-29 20:56:04,676 | Batch 19 | scanned 311,296 rows | 171,412 spectral comparisons | 0.41 min
+2026-11-29 20:56:05,343 | Batch 20 | scanned 327,680 rows | 180,195 spectral comparisons | 0.42 min
+2026-11-29 20:56:06,123 | Batch 21 | scanned 344,064 rows | 189,212 spectral comparisons | 0.43 min
+2026-11-29 20:56:06,838 | Batch 22 | scanned 360,448 rows | 197,758 spectral comparisons | 0.44 min
+2026-11-29 20:56:07,513 | Batch 23 | scanned 376,832 rows | 206,994 spectral comparisons | 0.46 min
+2026-11-29 20:56:08,196 | Batch 24 | scanned 393,216 rows | 215,771 spectral comparisons | 0.47 min
+2026-11-29 20:56:12,171 | Batch 25 | scanned 409,600 rows | 224,822 spectral comparisons | 0.53 min
+2026-11-29 20:56:12,870 | Batch 26 | scanned 425,984 rows | 234,022 spectral comparisons | 0.55 min
+2026-11-29 20:56:13,577 | Batch 27 | scanned 442,368 rows | 243,340 spectral comparisons | 0.56 min
+2026-11-29 20:56:14,256 | Batch 28 | scanned 458,752 rows | 252,194 spectral comparisons | 0.57 min
+2026-11-29 20:56:14,918 | Batch 29 | scanned 475,136 rows | 260,864 spectral comparisons | 0.58 min
+2026-11-29 20:56:15,602 | Batch 30 | scanned 491,520 rows | 270,265 spectral comparisons | 0.59 min
+2026-11-29 20:56:16,328 | Batch 31 | scanned 507,904 rows | 278,979 spectral comparisons | 0.60 min
+2026-11-29 20:56:17,029 | Batch 32 | scanned 524,288 rows | 287,467 spectral comparisons | 0.61 min
+2026-11-29 20:56:20,894 | Batch 33 | scanned 540,672 rows | 296,699 spectral comparisons | 0.68 min
+2026-11-29 20:56:21,602 | Batch 34 | scanned 557,056 rows | 305,573 spectral comparisons | 0.69 min
+2026-11-29 20:56:22,292 | Batch 35 | scanned 573,440 rows | 314,774 spectral comparisons | 0.70 min
+2026-11-29 20:56:22,988 | Batch 36 | scanned 589,824 rows | 324,027 spectral comparisons | 0.71 min
+2026-11-29 20:56:23,663 | Batch 37 | scanned 606,208 rows | 332,966 spectral comparisons | 0.73 min
+2026-11-29 20:56:24,373 | Batch 38 | scanned 622,592 rows | 342,524 spectral comparisons | 0.74 min
+2026-11-29 20:56:25,088 | Batch 39 | scanned 638,976 rows | 351,651 spectral comparisons | 0.75 min
+2026-11-29 20:56:25,779 | Batch 40 | scanned 655,360 rows | 360,444 spectral comparisons | 0.76 min
+2026-11-29 20:56:29,543 | Batch 41 | scanned 671,744 rows | 369,274 spectral comparisons | 0.82 min
+2026-11-29 20:56:30,253 | Batch 42 | scanned 688,128 rows | 378,298 spectral comparisons | 0.84 min
+2026-11-29 20:56:30,950 | Batch 43 | scanned 704,512 rows | 387,285 spectral comparisons | 0.85 min
+2026-11-29 20:56:31,806 | Batch 44 | scanned 720,896 rows | 396,715 spectral comparisons | 0.86 min
+2026-11-29 20:56:32,747 | Batch 45 | scanned 737,280 rows | 406,857 spectral comparisons | 0.88 min
+2026-11-29 20:56:33,511 | Batch 46 | scanned 753,664 rows | 415,787 spectral comparisons | 0.89 min
+2026-11-29 20:56:34,267 | Batch 47 | scanned 770,048 rows | 424,725 spectral comparisons | 0.90 min
+2026-11-29 20:56:35,040 | Batch 48 | scanned 786,432 rows | 433,392 spectral comparisons | 0.91 min
+2026-11-29 20:56:39,021 | Batch 49 | scanned 802,816 rows | 442,892 spectral comparisons | 0.98 min
+2026-11-29 20:56:39,822 | Batch 50 | scanned 819,200 rows | 452,365 spectral comparisons | 0.99 min
+2026-11-29 20:56:40,616 | Batch 51 | scanned 835,584 rows | 460,817 spectral comparisons | 1.01 min
+2026-11-29 20:56:41,316 | Batch 52 | scanned 851,968 rows | 470,060 spectral comparisons | 1.02 min
+2026-11-29 20:56:42,012 | Batch 53 | scanned 868,352 rows | 478,845 spectral comparisons | 1.03 min
+2026-11-29 20:56:42,724 | Batch 54 | scanned 884,736 rows | 488,086 spectral comparisons | 1.04 min
+2026-11-29 20:56:43,434 | Batch 55 | scanned 901,120 rows | 497,698 spectral comparisons | 1.05 min
+2026-11-29 20:56:44,115 | Batch 56 | scanned 917,504 rows | 505,999 spectral comparisons | 1.07 min
+2026-11-29 20:56:48,367 | Batch 57 | scanned 933,888 rows | 514,309 spectral comparisons | 1.14 min
+2026-11-29 20:56:49,076 | Batch 58 | scanned 950,272 rows | 523,283 spectral comparisons | 1.15 min
+2026-11-29 20:56:49,775 | Batch 59 | scanned 966,656 rows | 532,532 spectral comparisons | 1.16 min
+2026-11-29 20:56:50,504 | Batch 60 | scanned 983,040 rows | 542,130 spectral comparisons | 1.17 min
+2026-11-29 20:56:51,310 | Batch 61 | scanned 999,424 rows | 551,463 spectral comparisons | 1.19 min
+2026-11-29 20:56:52,098 | Batch 62 | scanned 1,015,808 rows | 560,488 spectral comparisons | 1.20 min
+2026-11-29 20:56:52,898 | Batch 63 | scanned 1,032,192 rows | 569,735 spectral comparisons | 1.21 min
+2026-11-29 20:56:53,614 | Batch 64 | scanned 1,048,576 rows | 579,222 spectral comparisons | 1.22 min
+2026-11-29 20:56:57,529 | Batch 65 | scanned 1,064,960 rows | 588,447 spectral comparisons | 1.29 min
+2026-11-29 20:56:58,252 | Batch 66 | scanned 1,081,344 rows | 597,518 spectral comparisons | 1.30 min
+2026-11-29 20:56:58,957 | Batch 67 | scanned 1,097,728 rows | 607,139 spectral comparisons | 1.31 min
+2026-11-29 20:56:59,653 | Batch 68 | scanned 1,114,112 rows | 615,685 spectral comparisons | 1.33 min
+2026-11-29 20:57:00,365 | Batch 69 | scanned 1,130,496 rows | 625,154 spectral comparisons | 1.34 min
+2026-11-29 20:57:01,073 | Batch 70 | scanned 1,146,880 rows | 634,304 spectral comparisons | 1.35 min
+2026-11-29 20:57:01,709 | Batch 71 | scanned 1,163,264 rows | 640,366 spectral comparisons | 1.36 min
+2026-11-29 20:57:02,221 | Batch 72 | scanned 1,179,648 rows | 643,117 spectral comparisons | 1.37 min
+2026-11-29 20:57:05,667 | Batch 73 | scanned 1,196,032 rows | 646,296 spectral comparisons | 1.43 min
+2026-11-29 20:57:06,293 | Batch 74 | scanned 1,212,416 rows | 648,800 spectral comparisons | 1.44 min
+2026-11-29 20:57:06,831 | Batch 75 | scanned 1,228,800 rows | 651,518 spectral comparisons | 1.44 min
+2026-11-29 20:57:07,376 | Batch 76 | scanned 1,245,184 rows | 654,857 spectral comparisons | 1.45 min
+2026-11-29 20:57:07,893 | Batch 77 | scanned 1,261,568 rows | 657,318 spectral comparisons | 1.46 min
+2026-11-29 20:57:08,437 | Batch 78 | scanned 1,277,952 rows | 661,083 spectral comparisons | 1.47 min
+2026-11-29 20:57:08,930 | Batch 79 | scanned 1,294,336 rows | 663,380 spectral comparisons | 1.48 min
+2026-11-29 20:57:09,451 | Batch 80 | scanned 1,310,720 rows | 665,688 spectral comparisons | 1.49 min
+2026-11-29 20:57:11,686 | Batch 81 | scanned 1,327,104 rows | 669,296 spectral comparisons | 1.53 min
+2026-11-29 20:57:12,198 | Batch 82 | scanned 1,343,488 rows | 672,735 spectral comparisons | 1.53 min
+2026-11-29 20:57:12,704 | Batch 83 | scanned 1,359,872 rows | 675,627 spectral comparisons | 1.54 min
+2026-11-29 20:57:13,227 | Batch 84 | scanned 1,376,256 rows | 677,843 spectral comparisons | 1.55 min
+2026-11-29 20:57:13,629 | Batch 85 | scanned 1,392,640 rows | 681,348 spectral comparisons | 1.56 min
+2026-11-29 20:57:13,991 | Batch 86 | scanned 1,409,024 rows | 683,794 spectral comparisons | 1.56 min
+2026-11-29 20:57:14,370 | Batch 87 | scanned 1,425,408 rows | 686,680 spectral comparisons | 1.57 min
+2026-11-29 20:57:14,757 | Batch 88 | scanned 1,441,792 rows | 690,196 spectral comparisons | 1.58 min
+2026-11-29 20:57:17,786 | Batch 89 | scanned 1,458,176 rows | 694,171 spectral comparisons | 1.63 min
+2026-11-29 20:57:18,154 | Batch 90 | scanned 1,474,560 rows | 697,316 spectral comparisons | 1.63 min
+2026-11-29 20:57:18,618 | Batch 91 | scanned 1,490,944 rows | 699,592 spectral comparisons | 1.64 min
+2026-11-29 20:57:19,181 | Batch 92 | scanned 1,507,328 rows | 702,365 spectral comparisons | 1.65 min
+2026-11-29 20:57:19,763 | Batch 93 | scanned 1,523,712 rows | 704,500 spectral comparisons | 1.66 min
+2026-11-29 20:57:20,334 | Batch 94 | scanned 1,540,096 rows | 707,068 spectral comparisons | 1.67 min
+2026-11-29 20:57:20,911 | Batch 95 | scanned 1,556,480 rows | 710,372 spectral comparisons | 1.68 min
+2026-11-29 20:57:21,474 | Batch 96 | scanned 1,572,864 rows | 712,321 spectral comparisons | 1.69 min
+2026-11-29 20:57:22,222 | Batch 97 | scanned 1,589,248 rows | 714,377 spectral comparisons | 1.70 min
+2026-11-29 20:57:22,597 | Batch 98 | scanned 1,605,632 rows | 715,866 spectral comparisons | 1.71 min
+2026-11-29 20:57:23,036 | Batch 99 | scanned 1,622,016 rows | 720,389 spectral comparisons | 1.71 min
+2026-11-29 20:57:23,510 | Batch 100 | scanned 1,638,400 rows | 726,997 spectral comparisons | 1.72 min
+2026-11-29 20:57:23,994 | Batch 101 | scanned 1,654,784 rows | 733,554 spectral comparisons | 1.73 min
+2026-11-29 20:57:24,477 | Batch 102 | scanned 1,671,168 rows | 740,026 spectral comparisons | 1.74 min
+2026-11-29 20:57:24,939 | Batch 103 | scanned 1,687,552 rows | 745,495 spectral comparisons | 1.75 min
+2026-11-29 20:57:25,427 | Batch 104 | scanned 1,703,936 rows | 752,806 spectral comparisons | 1.75 min
+2026-11-29 20:57:26,297 | Batch 105 | scanned 1,720,320 rows | 759,331 spectral comparisons | 1.77 min
+2026-11-29 20:57:26,780 | Batch 106 | scanned 1,736,704 rows | 765,380 spectral comparisons | 1.78 min
+2026-11-29 20:57:27,241 | Batch 107 | scanned 1,753,088 rows | 770,600 spectral comparisons | 1.78 min
+2026-11-29 20:57:27,719 | Batch 108 | scanned 1,769,472 rows | 776,701 spectral comparisons | 1.79 min
+2026-11-29 20:57:28,211 | Batch 109 | scanned 1,785,856 rows | 783,010 spectral comparisons | 1.80 min
+2026-11-29 20:57:28,705 | Batch 110 | scanned 1,802,240 rows | 790,469 spectral comparisons | 1.81 min
+2026-11-29 20:57:29,201 | Batch 111 | scanned 1,818,624 rows | 797,037 spectral comparisons | 1.82 min
+2026-11-29 20:57:29,675 | Batch 112 | scanned 1,835,008 rows | 803,028 spectral comparisons | 1.83 min
+2026-11-29 20:57:30,599 | Batch 113 | scanned 1,851,392 rows | 809,380 spectral comparisons | 1.84 min
+2026-11-29 20:57:31,080 | Batch 114 | scanned 1,867,776 rows | 815,729 spectral comparisons | 1.85 min
+2026-11-29 20:57:31,566 | Batch 115 | scanned 1,884,160 rows | 822,371 spectral comparisons | 1.86 min
+2026-11-29 20:57:32,053 | Batch 116 | scanned 1,900,544 rows | 828,957 spectral comparisons | 1.87 min
+2026-11-29 20:57:32,528 | Batch 117 | scanned 1,916,928 rows | 835,045 spectral comparisons | 1.87 min
+2026-11-29 20:57:33,014 | Batch 118 | scanned 1,933,312 rows | 841,110 spectral comparisons | 1.88 min
+2026-11-29 20:57:33,487 | Batch 119 | scanned 1,949,696 rows | 847,484 spectral comparisons | 1.89 min
+2026-11-29 20:57:33,948 | Batch 120 | scanned 1,966,080 rows | 853,035 spectral comparisons | 1.90 min
+2026-11-29 20:57:34,969 | Batch 121 | scanned 1,982,464 rows | 859,654 spectral comparisons | 1.91 min
+2026-11-29 20:57:35,436 | Batch 122 | scanned 1,998,848 rows | 865,542 spectral comparisons | 1.92 min
+2026-11-29 20:57:35,920 | Batch 123 | scanned 2,015,232 rows | 872,271 spectral comparisons | 1.93 min
+2026-11-29 20:57:36,483 | Batch 124 | scanned 2,031,616 rows | 879,152 spectral comparisons | 1.94 min
+2026-11-29 20:57:36,983 | Batch 125 | scanned 2,048,000 rows | 886,151 spectral comparisons | 1.95 min
+2026-11-29 20:57:37,476 | Batch 126 | scanned 2,064,384 rows | 893,116 spectral comparisons | 1.96 min
+2026-11-29 20:57:37,957 | Batch 127 | scanned 2,080,768 rows | 898,939 spectral comparisons | 1.96 min
+2026-11-29 20:57:38,448 | Batch 128 | scanned 2,097,152 rows | 905,124 spectral comparisons | 1.97 min
+2026-11-29 20:57:39,302 | Batch 129 | scanned 2,113,536 rows | 911,747 spectral comparisons | 1.99 min
+2026-11-29 20:57:39,783 | Batch 130 | scanned 2,129,920 rows | 917,807 spectral comparisons | 1.99 min
+2026-11-29 20:57:40,225 | Batch 131 | scanned 2,146,304 rows | 922,241 spectral comparisons | 2.00 min
+2026-11-29 20:57:40,574 | Batch 132 | scanned 2,162,688 rows | 923,895 spectral comparisons | 2.01 min
+2026-11-29 20:57:40,918 | Batch 133 | scanned 2,179,072 rows | 925,181 spectral comparisons | 2.01 min
+2026-11-29 20:57:41,278 | Batch 134 | scanned 2,195,456 rows | 927,535 spectral comparisons | 2.02 min
+2026-11-29 20:57:41,633 | Batch 135 | scanned 2,211,840 rows | 929,647 spectral comparisons | 2.02 min
+2026-11-29 20:57:41,988 | Batch 136 | scanned 2,228,224 rows | 931,399 spectral comparisons | 2.03 min
+2026-11-29 20:57:42,726 | Batch 137 | scanned 2,244,608 rows | 932,772 spectral comparisons | 2.04 min
+2026-11-29 20:57:43,108 | Batch 138 | scanned 2,260,992 rows | 935,430 spectral comparisons | 2.05 min
+2026-11-29 20:57:43,483 | Batch 139 | scanned 2,277,376 rows | 938,210 spectral comparisons | 2.06 min
+2026-11-29 20:57:43,846 | Batch 140 | scanned 2,293,760 rows | 939,959 spectral comparisons | 2.06 min
+2026-11-29 20:57:44,177 | Batch 141 | scanned 2,310,144 rows | 940,773 spectral comparisons | 2.07 min
+2026-11-29 20:57:44,537 | Batch 142 | scanned 2,326,528 rows | 943,298 spectral comparisons | 2.07 min
+2026-11-29 20:57:44,873 | Batch 143 | scanned 2,342,912 rows | 944,258 spectral comparisons | 2.08 min
+2026-11-29 20:57:45,218 | Batch 144 | scanned 2,359,296 rows | 945,619 spectral comparisons | 2.08 min
+2026-11-29 20:57:45,869 | Batch 145 | scanned 2,375,680 rows | 946,745 spectral comparisons | 2.10 min
+2026-11-29 20:57:46,227 | Batch 146 | scanned 2,392,064 rows | 948,220 spectral comparisons | 2.10 min
+2026-11-29 20:57:46,614 | Batch 147 | scanned 2,408,448 rows | 950,906 spectral comparisons | 2.11 min
+2026-11-29 20:57:46,952 | Batch 148 | scanned 2,424,832 rows | 952,462 spectral comparisons | 2.11 min
+2026-11-29 20:57:47,286 | Batch 149 | scanned 2,441,216 rows | 953,803 spectral comparisons | 2.12 min
+2026-11-29 20:57:47,646 | Batch 150 | scanned 2,457,600 rows | 956,439 spectral comparisons | 2.13 min
+2026-11-29 20:57:47,990 | Batch 151 | scanned 2,473,984 rows | 958,024 spectral comparisons | 2.13 min
+2026-11-29 20:57:48,340 | Batch 152 | scanned 2,490,368 rows | 959,078 spectral comparisons | 2.14 min
+2026-11-29 20:57:49,369 | Batch 153 | scanned 2,506,752 rows | 959,817 spectral comparisons | 2.15 min
+2026-11-29 20:57:49,740 | Batch 154 | scanned 2,523,136 rows | 960,311 spectral comparisons | 2.16 min
+2026-11-29 20:57:50,161 | Batch 155 | scanned 2,539,520 rows | 960,762 spectral comparisons | 2.17 min
+2026-11-29 20:57:50,395 | Batch 156 | scanned 2,539,608 rows | 960,777 spectral comparisons | 2.17 min
+2026-11-29 20:57:50,546 | STAGE: ranking
+2026-11-29 20:58:28,665 | Ranked 25 molecules | 38.1 seconds
+2026-11-29 20:59:18,473 | Ranked 50 molecules | 87.9 seconds
+2026-11-29 20:59:56,598 | Ranked 75 molecules | 126.0 seconds
+2026-11-29 21:00:38,727 | Ranked 100 molecules | 168.2 seconds
+2026-11-29 21:01:18,870 | Ranked 125 molecules | 208.3 seconds
+2026-11-29 21:01:53,876 | Ranked 150 molecules | 243.3 seconds
+2026-11-29 21:02:32,221 | Ranked 175 molecules | 281.7 seconds
+2026-11-29 21:03:04,384 | Ranked 200 molecules | 313.8 seconds
+2026-11-29 21:03:44,734 | Ranked 225 molecules | 354.2 seconds
+2026-11-29 21:04:20,083 | Ranked 250 molecules | 389.5 seconds
+2026-11-29 21:04:53,738 | Ranked 275 molecules | 423.2 seconds
+2026-11-29 21:05:28,423 | Ranked 300 molecules | 457.9 seconds
+2026-11-29 21:06:04,556 | Ranked 325 molecules | 494.0 seconds
+2026-11-29 21:06:53,425 | Ranked 350 molecules | 542.9 seconds
+2026-11-29 21:07:24,441 | Ranked 375 molecules | 573.9 seconds
+2026-11-29 21:07:57,244 | Ranked 400 molecules | 606.7 seconds
+2026-11-29 21:07:57,256 | Top candidate source counts: {'spectral': 400}
+2026-11-29 21:07:57,287 | STAGE: output_validation
+2026-11-29 21:08:16,932 | PASS: submission checks | wrote /kaggle/working/submission.csv | 400 molecules
+2026-11-29 21:08:16,933 | Kaggle score is not known. See run_summary.json and prediction_diagnostics.csv.
+2026-11-29 21:08:16,942 | STAGE: completed
