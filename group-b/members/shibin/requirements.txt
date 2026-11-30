@@ -4,3 +4,5 @@ pyarrow==26.0.1
 numpy==2.5.5
 rdkit==2026.9.2
 # add yours below, each with an OSI licence that allows commercial use (docs/RULES_CHECK.md):
+# SB-xx Kaggle notebooks install rdkit==2026.3.3 (the scorer pin, BSD-3) from a wheel; no other packages.
+# torch is NOT used by SB-01/SB-02 (numpy-only logistic regression).
