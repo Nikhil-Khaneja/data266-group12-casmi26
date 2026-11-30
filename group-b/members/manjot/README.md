@@ -3,8 +3,8 @@
 **New here? Start with your kickoff note: [`docs/kickoff/manjot.md`](../../docs/kickoff/manjot.md).**
 
 ## Work so far (moved here from the top-level `manjot/` folder on 2026-11-30)
-- **Overview and how to run:** [`reports/OVERVIEW.md`](reports/OVERVIEW.md)
-- **Experiment log:** [`reports/EXPERIMENT_LOG.md`](reports/EXPERIMENT_LOG.md)
+- **Overview and how to run:** [`reports/MK-00_overview.md`](reports/MK-00_overview.md)
+- **Experiment log:** [`reports/MK-00_experiment_log.md`](reports/MK-00_experiment_log.md)
 - **Own baseline (MK-00, Kaggle 0.137):** mass-filtered library search with spectral-entropy similarity, [`src/casmi_baseline.py`](src/casmi_baseline.py), notebook [`notebooks/casmi26_g12_baseline_libsearch.ipynb`](notebooks/casmi26_g12_baseline_libsearch.ipynb)
 - **Public-notebook experiments (Kaggle 0.509):** override cells for the public notebook `pablodiegoo/enveda-casmi26-starter-notebook` (not our model; credit it whenever the score is shown): [`experiments/`](experiments/)
 
