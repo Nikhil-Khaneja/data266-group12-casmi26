@@ -46,10 +46,14 @@ mode = open(mp).read().strip() if mp else None
 print("mode marker:", mode)
 if mode == "library_failed":
     fail("mode is 'library_failed': the NK-05 library step failed, this is the NK-04b-only result: NOT a valid NK-05 submission run")
+elif mode == "prior_failed":
+    fail("mode is 'prior_failed': the NK-06 structure prior could not be built, this is plain NK-05 scoring: NOT a valid NK-06 submission run")
+elif mode == "doc_failed":
+    fail("mode is 'doc_failed': the NK-07 PubChem addition / documentation score failed, this is plain NK-06 scoring: NOT a valid NK-07 submission run")
 elif mode == "train_only_pool":
     fail("mode is 'train_only_pool': the COCONUT pool was not used: NOT a valid submission run")
 elif mode != "full":
-    fail("mode is %r, only 'full' is a complete result (marker values: full | library_failed | train_only_pool | error)" % mode)
+    fail("mode is %r, only 'full' is a complete result (marker values: full | library_failed | prior_failed | doc_failed | train_only_pool | error)" % mode)
 
 sp = find("nk03_status.json")
 if sp:
@@ -57,12 +61,19 @@ if sp:
     keys = ["mode", "model_kind", "rdkit_installed", "python", "models", "train_pool", "external_n", "external_keys_rdkit", "external_keys_used",
             "key_check_n", "key_check_differ", "key_check_match_rate", "merge_rule", "coconut_kept", "coconut_dropped", "pool_total", "w",
             "window_median", "window_max", "top25_share_external", "submission", "total_seconds",
-            "library", "library_spectra", "library_molecules", "library_build_s", "library_search_s", "lib_B"]
+            "library", "library_spectra", "library_molecules", "library_build_s", "library_search_s", "lib_B",
+            "notebook", "prior", "pri_p", "pri_c", "prior_e180only_structures", "prior_coconut_key_set", "prior_window_share_e180only", "prior_window_share_coco",
+            "doc", "doc_d", "doc_pool_added", "doc_pool_size", "doc_docs_gt0", "doc_sum_log10", "doc_added_docs_gt0", "doc_parity_pool", "doc_parity_docs_gt0",
+            "doc_parity_sum_log10", "doc_parity_train_docs_gt0", "doc_parity_train_sum", "doc_parity_coco_docs_gt0", "doc_parity_coco_sum", "doc_train_tkeys_computed", "doc_train_tkeys_failed", "doc_seconds", "top25_share_pubchem_added", "out_dup_smiles_skipped", "out_dup_smiles_molecules"]
     for k in keys:
         if k in st:
             print("  %-22s %s" % (k, st[k]))
     if "library" in st and st["library"] != "ok":  # NK-05 status only (NK-03 status has no 'library' key)
         fail("library status is %r (must be 'ok' for an NK-05 submission run)" % st["library"])
+    if "prior" in st and st["prior"] != "ok":  # NK-06 status only (NK-03/NK-05 status has no 'prior' key)
+        fail("prior status is %r (must be 'ok' for an NK-06 submission run)" % st["prior"])
+    if "doc" in st and st["doc"] != "ok":  # NK-07 status only
+        fail("doc status is %r (must be 'ok' for an NK-07 submission run)" % st["doc"])
     if st.get("external_keys_used") != "stored":
         fail("external keys were not the stored ones: %s" % st.get("external_keys_used"))
 else:
