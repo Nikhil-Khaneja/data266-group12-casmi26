@@ -14,7 +14,7 @@ For each unknown molecule, return up to 25 ranked candidate structures from its 
 GEN-AI-Group12 competed as two Kaggle teams, **Group A** (`GROUP_PROGRAMMING_12_a`) and **Group B** (`GROUP_PROGRAMMING_12_b`).
 This repo brings both together, with every member's original commit history.
 
-**Contents:** [Results](#results) · [Problem and data](#problem-and-data) · [Best model: 0.509](#best-overall-0509-multi-stage-re-ranking-pipeline) · [Best from scratch: 0.286](#best-built-from-scratch-0286-nk-08) · [Team and individual work](#team-and-individual-work) · [Validation](#how-we-validated) · [What worked](#what-worked-by-approach) · [Lessons](#key-lessons) · [Layout](#repository-layout) · [Reproduce](#reproduce) · [Credits](#data-rules-and-credits)
+**Contents:** [Results](#results) · [Problem and data](#problem-and-data) · [Individual work, ranked](#individual-work-ranked-by-best-public-score) · [Validation](#how-we-validated) · [What worked](#what-worked-by-approach) · [Lessons](#key-lessons) · [Layout](#repository-layout) · [Reproduce](#reproduce) · [Credits](#data-rules-and-credits)
 
 ---
 
@@ -31,7 +31,7 @@ This repo brings both together, with every member's original commit history.
 **Baseline → best:** 0.126 → **0.509** overall (the jump comes from the public stack and its large external libraries), and 0.126 → **0.286** for the model we built from scratch.
 Public scores use about 31% of the hidden test, so gaps under about **0.03 are within noise**. The public leader is about 0.56.
 
-![Best model built by each member](docs/figures/scores_by_member.png)
+![Members ranked by best public score: public-stack runs in orange, own models in blue](docs/figures/scores_by_member.png)
 
 ---
 
@@ -61,121 +61,203 @@ The class mix is the core difficulty: library search solves class 1, but most hi
 
 ---
 
-## Best overall (0.509): multi-stage re-ranking pipeline
+## Individual work, ranked by best public score
+
+Ranked by the best public score each member reached; ties are broken by their own model's score. Each section covers the approach, the results and what did not work. Every member's folder has the full write-up.
+
+| Rank | Member | Group | Best public | Own model (built from scratch) | Folder |
+|---|---|---|---|---|---|
+| 1 | [Charvee Saraiya](#1-charvee-saraiya-group-a-0509) | A | **0.509** | 0.126 library search | [`group-a/charvee`](group-a/charvee/) |
+| 2 | [Sree Datta Bachampally](#2-sree-datta-bachampally-group-a-0509) | A | **0.509** | 0.146 LightGBM ranker | [`group-a/sree`](group-a/sree/) |
+| 3 | [Manjot Kaur](#3-manjot-kaur-group-b-0509) | B | **0.509** | 0.137 entropy library search | [`group-b/members/manjot`](group-b/members/manjot/) |
+| 4 | [Nikhil Khaneja](#4-nikhil-khaneja-group-b-0286) | B | **0.286** | 0.286 fingerprint transformer + priors | [`group-b/members/nikhil`](group-b/members/nikhil/) |
+| 5 | [Samruddhi Chitnis](#5-samruddhi-chitnis-group-a-0204) | A | 0.204 | 0.204 contrastive two-tower | [`group-a/samruddhi`](group-a/samruddhi/) |
+| 6 | [Shibin Biji Thomas](#6-shibin-biji-thomas-group-b-0202) | B | 0.202 | 0.202 learned fragmentation | [`group-b/members/shibin`](group-b/members/shibin/) |
+| 7 | [Yashashree Shinde](#7-yashashree-shinde-group-a-0199) | A | 0.199 | 0.199 fingerprint + library fusion | [`group-a/yashashree`](group-a/yashashree/) |
+| 8 | [Saket](#8-saket-group-b-0151) | B | 0.151 | 0.151 entropy library retrieval | [`group-b/members/saket`](group-b/members/saket/) |
+
+---
+
+### 1. Charvee Saraiya (Group A): 0.509
+
+**Role:** Group A's best pipeline. Built her own library search first, then reproduced the public multi-stage stack and extended it with stages no public notebook had combined.
+
+![Architecture of the 0.509 model: baseline public stack (dotted), Charvee's add-ons, final model](docs/figures/arch_best_0509.png)
 
 **Legend:** dotted box = baseline part · solid box = add-ons · thick box = final full model.
 
-![Architecture of the 0.509 model](docs/figures/arch_best_0509.png)
+| # | Notebook | Public | What changed |
+|---|---|---|---|
+| 01 | Library search baseline | 0.126 | Modified cosine + spectral entropy, reciprocal-rank fusion over a molecule's spectra |
+| 02 | + analogs, formula isomers | 0.088 | Neutral-mass windows, Morgan analog propagation, formula-isomer candidates |
+| 03 | Public stack reproduction | 0.500 | Reproduced the public multi-stage re-ranking stack |
+| 04 | + APRIOR v2, lossless finishing, E180X | 0.501 | Appended synthetic-library demotion from a second public notebook |
+| 05, 06 | Ablations | 0.501 | Network anchors 5 → 10; E180X tier B off: no change |
+| **07** | **Virtual-NP stack + lossless finishing** | **0.509** | Added finishing (with snapshot refill) to the 0.509 virtual natural-product notebook |
+| 08 | + NPF prior | 0.509 | Biosynthetic-family prior |
+| 09 | Offline PubChem re-scorer | not submitted | Apparent +0.037 came from a benchmark leak; without it not significant |
 
 <details>
-<summary><b>Stage-by-stage technical detail</b></summary>
+<summary><b>Stage-by-stage technical detail of the 0.509 pipeline</b></summary>
 
 | Stage | What it does |
 |---|---|
-| 1. Candidate pool | Competition library + COCONUT / LOTUS / NPAtlas + PubChem popularity prior; notebooks 07–08 add 47.7M virtual natural products |
-| 2. Neural scoring | Spectrum → fingerprint model (fold-safe FPNet) + a learned candidate scorer trained on competition data |
+| 1. Candidate pool | Competition library + COCONUT / LOTUS / NPAtlas + PubChem popularity prior; 07–08 add 47.7M virtual natural products |
+| 2. Neural scoring | Spectrum → fingerprint model (fold-safe FPNet) + learned candidate scorer |
 | 3. Fragment check | MetFrag-lite: share of MS/MS intensity explained by ≤2-bond-cleavage fragments |
 | 4. Mass rules | timsTOF mass prior, mass rank-1 rule, learned isomer re-ranker |
 | 5. Molecular network | Similar test spectra ⇒ similar structures, anchored on known training structures |
 | 6. External libraries | Rank-1 promotion from measured MS/MS libraries (MassBank, GNPS) |
-| 7–8. Tail | Generated candidates inserted on ranks 3–25; learned fragment re-ranker on ranks 3–25 |
+| 7–8. Tail | Generated candidates on ranks 3–25; learned fragment re-ranker on ranks 3–25 |
 | 9–10. Priors | Adduct-pattern prior (APRIOR v2); one structure per test molecule (UNIQ) |
-| **Add-on:** lossless finishing | Drops guesses that can never score (unparseable, duplicate key, salts, mass-impossible) and refills from earlier snapshots |
-| **Add-on:** E180X | Demotes synthetic-library structures; the hidden test comes from biological extracts (0.500 → 0.501 in notebook 04) |
-| **Add-on:** NPF prior | Prior over biosynthetic families (notebook 08) |
+| Add-on: lossless finishing | Drops guesses that can never score (unparseable, duplicate key, salts, mass-impossible), refills from earlier snapshots |
+| Add-on: E180X | Demotes synthetic-library structures; the hidden test comes from biological extracts |
+| Add-on: NPF prior | Prior over biosynthetic families |
 
 Every stage after the first is fail-closed: on an error or timeout it passes its input through unchanged.
-**Honest reading:** the add-ons were combinations no public notebook had tried, but on top of the 0.509 base they did not move the public score. Details: [`group-a/charvee/README.md`](group-a/charvee/README.md).
 </details>
+
+**What did not work:** pure library search (0.088–0.126): most test structures are not in the training library. The add-ons in 07–08 did not move the public score beyond the 0.509 base.
 
 ---
 
-## Best built from scratch (0.286): NK-08
+### 2. Sree Datta Bachampally (Group A): 0.509
 
-![Architecture of NK-08](docs/figures/arch_nk08_0286.png)
+**Role:** feature engineering and learning to rank; integrated her ranker into the team's 0.509 stack.
+
+- **Features:** 37 engineered candidate features in two sets (FS1, FS2).
+- **Models:** LightGBM LambdaRank vs binary classification.
+- **Validation research:** selective reference masking (D) and source-holdout / random-mask validation (D2) to measure leakage.
+- **Integration:** fixed-weight (E) and adaptive (F) blending of her ranker into Charvee's 0.509 notebook.
+
+| Exp | Approach | Validation MRR@25 | Public |
+|---|---|---|---|
+| A | LambdaRank, FS1 | 0.816 | 0.139 |
+| B | LambdaRank, FS1 + FS2 | 0.831 | **0.146** |
+| C | Binary, FS1 + FS2 | 0.831 | **0.146** |
+| D | Selective reference masking | 0.938* | – |
+| D2 | Source-holdout / random-mask validation | 0.814 / 0.637 | – |
+| E | Fixed-weight team integration | 0.822 | **0.509** |
+| F | Adaptive team integration | 0.812 | **0.509** |
+
+\*D had a validation-design flaw, so its score is not a reliable estimate.
+
+**What did not work:** E and F matched 0.509 but did not improve on it. D2 showed that earlier validation numbers were optimistic once leakage was controlled (0.83 → 0.64 under random masking).
+
+---
+
+### 3. Manjot Kaur (Group B): 0.509
+
+**Role:** library-search baseline for Group B, then experiments on a public notebook.
+
+- **MK-00, own baseline:** neutral mass from precursor m/z and adduct → all training structures within 10 ppm → score = mean over the molecule's spectra of the best spectral-entropy similarity to that candidate's library spectra.
+- **Public notebook:** `pablodiegoo/enveda-casmi26-starter-notebook` run unchanged as a reference (0.509), with two prepared override experiments: cross-adduct external library matching (Exp A) and a higher neural weight on ranks 2–25 (Exp B).
+
+| Model | Local validation | Public |
+|---|---|---|
+| MK-00 library search (entropy similarity) | 0.922 (hit@25 1.000) | 0.137 |
+| Public starter notebook (unchanged) | – | 0.509 |
+
+**What did not work:** library search scores 0.92 locally (class 1 only) but 0.137 on the leaderboard: the hidden test is mostly class 2 and 3. Exp A's first run placed the override above the configuration cell, so it had no effect.
+
+---
+
+### 4. Nikhil Khaneja (Group B): 0.286
+
+**Role:** Group B's best model built from scratch; team plan, validation framework and submissions for Group B.
+
+![Architecture of NK-08: NK-01 baseline (dotted), add-ons with the score after each, final model](docs/figures/arch_nk08_0286.png)
 
 ![Score after each add-on](docs/figures/nk_progression.png)
-
-<details>
-<summary><b>Each step, with its offline evidence</b></summary>
 
 | Step | Change | Public | Offline evidence |
 |---|---|---|---|
 | NK-01 (baseline) | Binned spectrum → MLP → Morgan-2048, cosine over training structures | 0.126 | – |
 | NK-04b | Peak-set transformer (128 peaks, width 384, 4 layers), 3-seed ensemble, mass-error term, COCONUT pool | 0.250 | Pool size was the main gain |
-| NK-05 | + library analog: similarity to train molecules whose spectra match best (weight 3.2) | 0.265 | Class 1-like 0.591 → 0.789, class 2-like unchanged |
-| NK-06 | + structure prior: −0.2 synthetic-library-only, +0.2 COCONUT natural products | 0.275 | Gains on class 2-like data |
-| NK-07 ❌ | + strong PubChem prior + 480,610 PubChem structures | 0.262 | +0.114 offline, but on a biased proxy (see lessons) |
-| **NK-08** | NK-06 + weak PubChem documentation prior, 0.1·log10(1 + PubMed papers), no extra structures | **0.286** | Val A gain, 95% CI above 0 on both settings |
+| NK-05 | + library analog score (weight 3.2) | 0.265 | Class 1-like 0.591 → 0.789, class 2-like unchanged |
+| NK-06 | + structure prior: −0.2 synthetic-library-only, +0.2 COCONUT | 0.275 | Gains on class 2-like data |
+| NK-07 ❌ | + strong PubChem prior + 480,610 PubChem structures | 0.262 | +0.114 offline on a biased proxy |
+| **NK-08** | NK-06 + weak PubChem documentation prior, 0.1·log10(1 + PubMed papers) | **0.286** | Val A gain, 95% CI above 0 on both settings |
 
-Runs on CPU in 23 minutes. Every step was pre-registered (rule written before the run) and checked by an independent QA re-implementation.
-Write-ups: [`group-b/docs/track1_summary.md`](group-b/docs/track1_summary.md), [`group-b/docs/nk07_postmortem.md`](group-b/docs/nk07_postmortem.md).
-</details>
+CPU only, 23 minutes. Every step was pre-registered and checked by an independent QA re-implementation.
+
+**What did not work:** a two-stage LightGBM re-ranker (learned the candidate's source instead of chemistry) and NK-07 (offline +0.114, public −0.013). Write-ups: [`track1_summary.md`](group-b/docs/track1_summary.md), [`nk07_postmortem.md`](group-b/docs/nk07_postmortem.md), [`stage2_postmortem.md`](group-b/docs/stage2_postmortem.md).
 
 ---
 
-## Team and individual work
+### 5. Samruddhi Chitnis (Group A): 0.204
 
-| Member | Group | Approach | Best own model | On the public stack | Folder |
-|---|---|---|---|---|---|
-| Nikhil Khaneja | B | Peak-set transformer → fingerprint, library and structure priors | **0.286** (NK-08) | – | [`group-b/members/nikhil`](group-b/members/nikhil/) |
-| Samruddhi Chitnis | A | Contrastive spectrum–molecule model, gated library fusion, COCONUT pool | 0.204 | – | [`group-a/samruddhi`](group-a/samruddhi/) |
-| Shibin Biji Thomas | B | Rule-based then learned in-silico fragmentation | 0.202 (SB-02) | – | [`group-b/members/shibin`](group-b/members/shibin/) |
-| Yashashree Shinde | A | Fingerprint prediction + library search, then LightGBM ranker | 0.199 (v1) | – | [`group-a/yashashree`](group-a/yashashree/) |
-| Saket | B | MSP spectral library retrieval | 0.151 | – | [`group-b/members/saket`](group-b/members/saket/) |
-| Sree Datta Bachampally | A | Learning to rank (LambdaRank, binary LightGBM); leakage-resistant validation | 0.146 (B, C) | 0.509 (E, F) | [`group-a/sree`](group-a/sree/) |
-| Manjot Kaur | B | Mass-filtered library search, spectral-entropy similarity | 0.137 (MK-00) | 0.509 | [`group-b/members/manjot`](group-b/members/manjot/) |
-| Charvee Saraiya | A | Library search, then extensions to the public stack | 0.126 | **0.509** (07, 08) | [`group-a/charvee`](group-a/charvee/) |
+**Role:** contrastive spectrum ↔ molecule embedding, and fast inference.
 
-<details>
-<summary><b>Nikhil (B): fingerprint transformer + priors</b></summary>
+- **Two towers, symmetric InfoNCE (CLIP-style) loss:**
+  - spectrum tower: top-64 peaks binned at 1 Da + neutral losses, sqrt intensities, adduct, precursor m/z, collision energy, timsTOF flag → MLP 2048 → 1024 → 512;
+  - molecule tower: Morgan-2048 (r = 2) → MLP 2048 → 1024 → 512.
+- **Ranking:** average the molecule's spectrum embeddings; rank candidates within 10 ppm by cosine.
+- **Model C:** adds 8 hard negatives per molecule (isomers within 10 ppm).
+- **Gated library search:** `score = cos_emb + 4 · max(0, cos_lib − τ)`, so library matches only count above a threshold.
+- **Inference:** precomputed INT8 candidate embeddings; 3.5 s for 1,213 spectra on CPU.
 
-Spectrum → predicted fingerprint → rank candidates in the mass window, then three rescoring steps (library analog, structure prior, PubChem documentation prior), each pre-registered and QA-checked. 0.126 → 0.286.
-Did not work: a two-stage LightGBM re-ranker (learned the candidate's source instead of chemistry), and NK-07 (0.262).
-</details>
+| Version | Change | Val class 1 | Val class 2 | Public |
+|---|---|---|---|---|
+| v2 | Model A, training structures as candidates | 0.607 | 0.000 | 0.118 |
+| v3 | + gated library search (τ = 0.5) | 0.840 | 0.000 | 0.138 |
+| v4 | + COCONUT pool (431,744 structures) | 0.766 | 0.309 | **0.204** |
+| – | Model C, hard negatives | 0.758 | 0.338 | – |
 
-<details>
-<summary><b>Samruddhi (A): contrastive spectrum–molecule model</b></summary>
+**What did not work:** ungated library fusion raised class 1 to 0.91 but dropped class 2 to 0.30, because candidates with reference spectra outranked true answers that have none; the gate fixed it.
 
-Model A (spectrum and molecule encoders in a shared space) → + gated library search (τ = 0.5) → + COCONUT pool. Public 0.118 → 0.138 → **0.204**. Model C adds hard negatives.
-Lesson: the COCONUT pool gave the biggest jump, because most hidden molecules are not training structures.
-</details>
+---
 
-<details>
-<summary><b>Shibin (B): in-silico fragmentation</b></summary>
+### 6. Shibin Biji Thomas (Group B): 0.202
 
-SB-01: depth-2 single-bond breaks, fragment masses matched to peaks (tolerance 0.005), 0.163. SB-02: bond-break weights learned with L2 logistic regression on 28 bond features, **0.202**.
-</details>
+**Role:** in-silico fragmentation scoring, which needs no reference spectra and so targets hidden classes 2 and 3.
 
-<details>
-<summary><b>Yashashree (A): fingerprint + library search</b></summary>
+- **SB-01, rule-based:** break every non-ring single bond (one or two breaks) and ring bond pairs; match fragment ions (adduct-specific carriers ± H) to peaks within 0.005 Da; score = intensity-weighted explained share, z-scored in the window, minus a mass-error term.
+- **SB-02, learned:** L2 logistic regression (numpy, Newton) on 28 bond features predicts which bonds break, trained on 30,000 training molecules; held-out AUC 0.755 (positive mode), 0.746 (negative). Fragment weight = p(bond).
 
-v1: linear weights over fingerprint and library-search signals with an atlas bank, **0.199**. v2: LightGBM ranker + COCONUT bank, 0.170: better on validation, worse on the leaderboard.
-</details>
+| Model | Val A V-sim (+COCONUT) | NP proxy 0% (+COCONUT) | Public |
+|---|---|---|---|
+| Mass error only | 0.146 | 0.248 | 0.108 |
+| SB-01 rules | 0.531 | 0.360 | 0.163 |
+| **SB-02 learned bond weights** | **0.593** | **0.381** | **0.202** |
 
-<details>
-<summary><b>Saket (B): MSP library retrieval</b></summary>
+**What did not work:** SB-01 was validated on the train-only pool but submitted with COCONUT, which adds natural-product isomers with near-identical fragments; validating on the submission's pool made SB-02's estimate match Kaggle.
 
-Spectral retrieval over training spectra within the mass window, with mass-only and global fallbacks. 0.140 → **0.151**.
-</details>
+---
 
-<details>
-<summary><b>Sree (A): learning to rank</b></summary>
+### 7. Yashashree Shinde (Group A): 0.199
 
-LambdaRank and binary LightGBM rankers over candidate features (A 0.139, B 0.146, C 0.146). D/D2 built leakage-resistant validation (source hold-out, random masking), which showed earlier validation gains were optimistic. E/F integrate the ranker into the team stack (0.509).
-</details>
+**Role:** fusion of a learned fingerprint model with library search.
 
-<details>
-<summary><b>Manjot (B): library search baseline</b></summary>
+- **Mass window:** 5 ppm, measured on timsTOF training rows; candidates = training structures + an external candidate bank.
+- **Library score:** peak-matching cosine against the candidate's training spectra.
+- **Fingerprint score:** `SpecNet` (EmbeddingBag over binned fragment and neutral-loss peaks → MLP) predicts Morgan-2048; candidates scored by similarity.
+- **Combination:** v1 linear weights (grid search); v2 LightGBM LambdaRank on 17 relative features.
 
-MK-00: neutral mass from precursor and adduct, candidates within 10 ppm, best spectral-entropy similarity per candidate. 0.922 on local validation but **0.137** public: the gap shows the hidden test is mostly not in the library. Also ran a public notebook (0.509) with prepared override experiments.
-</details>
+| Notebook | Bank | Val A | Val B | Public |
+|---|---|---|---|---|
+| **v1: linear weights** | CASMI structure atlas v2 (734,535) | 0.921 | 0.469 | **0.199** |
+| v2: LightGBM ranker | COCONUT (491,579) | 0.867 | 0.713 | 0.170 |
 
-<details>
-<summary><b>Charvee (A): library search → public stack extensions</b></summary>
+Single signals (v1): library only A 0.923 / B 0.134; fingerprint only A 0.692 / B 0.540. The fingerprint model is what finds molecules without training spectra.
 
-Own library search (0.126, 0.088), then reproduced the public multi-stage stack (0.500) and added E180X demotion (0.501), lossless finishing and the NPF prior (**0.509**). An offline PubChem re-scorer (09) looked like +0.037 until a benchmark leak was found; without it the gain was not significant, so it was not submitted.
-</details>
+**What did not work:** v2 improved validation B (0.47 → 0.71) but scored lower on Kaggle; it changed the bank, epochs, validation size and scorer at once, so the cause can't be isolated.
+
+---
+
+### 8. Saket (Group B): 0.151
+
+**Role:** large-scale spectral library retrieval.
+
+- **B0, streaming spectral library:** scans all 2,539,608 training spectra in batches (numba), precursor window 30 ppm / 0.01 Da, fragment tolerance 0.02 Da, top 128 peaks, up to 100 spectral candidates per spectrum with mass-only and global fallbacks; 960,777 spectral comparisons, about 13 minutes on Kaggle.
+- **B1, entropy matching:** peak centroiding and spectral-entropy similarity instead of B0's scoring, with a source-held-out validation panel.
+
+| Version | Change | Public |
+|---|---|---|
+| B0 | Streaming spectral library retrieval | 0.140 |
+| **B1** | + entropy similarity, peak centroiding | **0.151** |
+
+**What did not work:** the first `casmi26-baseline` notebook failed twice on Kaggle's hidden-test rerun; retrieval alone is capped because most hidden molecules have no library spectra.
 
 ---
 
