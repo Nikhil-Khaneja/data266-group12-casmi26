@@ -8,9 +8,81 @@ GEN-AI-Group12 worked as two Kaggle teams, **Group A** (`GROUP_PROGRAMMING_12_a`
 
 ## Results at a glance
 
-**Best public score: 0.509.** It is built on public Kaggle notebooks (a multi-stage re-ranking stack), extended by Charvee and integrated by Sree in Group A; Manjot reached the same score in Group B from a public notebook. The base pipeline is community work and is credited in each member's folder.
+| | Model | Public MRR@25 | Owner |
+|---|---|---|---|
+| **Best overall** | Multi-stage re-ranking stack + virtual natural-product pool + lossless finishing (notebooks 07/08) | **0.509** | Charvee (Group A); same score reached by Sree (E/F) and Manjot |
+| **Best model built from scratch** | NK-08: peak-set transformer → fingerprint, ranked over train + COCONUT, with library and structure priors | **0.286** | Nikhil (Group B) |
+| **Baseline, Group A** | Spectral library search (modified cosine + entropy similarity) | 0.126 | Charvee (01) |
+| **Baseline, Group B** | NK-01: spectrum → fingerprint MLP, cosine ranking over training structures | 0.126 | Nikhil |
+| Floor | Candidates in mass window, ordered by mass error only (no model) | 0.108 | Group B sanity check |
 
-**Best model built from scratch: 0.286** (Nikhil, NK-08: spectrum-to-fingerprint transformer with library and structure priors).
+From baseline to best: **0.126 → 0.509** overall (the jump comes from the public stack and its large external libraries), and **0.126 → 0.286** for the model built from scratch.
+The 0.509 pipeline is community work from public Kaggle notebooks; credits are in [`group-a/charvee/README.md`](group-a/charvee/README.md#credits).
+
+Legend for the diagrams below: **dotted block = baseline part**, solid block = add-ons, thick block = final full model.
+
+### Best overall (0.509): multi-stage re-ranking pipeline
+
+```mermaid
+flowchart LR
+  subgraph BASE["Baseline: public multi-stage stack (0.500 → 0.509 public notebook)"]
+    direction TB
+    B1["1. Candidate pool<br/>competition library + COCONUT / LOTUS / NPAtlas<br/>+ PubChem popularity prior<br/>+ 47.7M virtual natural products"]
+    B2["2. Neural scoring<br/>spectrum → fingerprint model<br/>+ learned candidate scorer"]
+    B3["3. Fragment check (MetFrag-lite)"]
+    B4["4. Mass rules + isomer re-ranker"]
+    B5["5. Molecular network over the test set"]
+    B6["6. External MS/MS libraries<br/>(MassBank, GNPS) rank-1 promotion"]
+    B7["7–8. Tail expansion + fragment re-ranker<br/>(ranks 3–25)"]
+    B8["9–10. Adduct-pattern prior (APRIOR v2)<br/>+ one structure per molecule (UNIQ)"]
+    B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7 --> B8
+  end
+  subgraph ADD["Add-ons (Charvee)"]
+    direction TB
+    A1["Lossless finishing<br/>drop unscorable guesses (unparseable,<br/>duplicate key, salts, mass-impossible),<br/>refill from earlier snapshots"]
+    A2["E180X: demote synthetic-library<br/>structures (tested in 04: 0.500 → 0.501)"]
+    A3["NPF prior: biosynthetic-family prior<br/>(notebook 08)"]
+  end
+  subgraph FINAL["Final full model: notebooks 07 / 08"]
+    F1["Top-25 per molecule<br/><b>public 0.509</b>"]
+  end
+  BASE --> ADD --> FINAL
+  style BASE stroke-dasharray: 6 4,fill:none
+  style ADD fill:none
+  style FINAL stroke-width:3px,fill:none
+```
+
+Honest reading: the add-ons were combinations no public notebook had tried, but on top of the 0.509 base they did not move the public score (07 and 08 both 0.509). Every later stage is fail-closed: if it errors or runs out of time, it passes its input through unchanged.
+
+### Best built from scratch (0.286): NK-08
+
+```mermaid
+flowchart LR
+  subgraph BASE["Baseline: NK-01 (0.126)"]
+    direction TB
+    N1["Binned MS/MS spectrum"] --> N2["MLP → Morgan-2048 fingerprint"]
+    N2 --> N3["Cosine vs candidates in a 10 ppm<br/>mass window (training structures only)"]
+  end
+  subgraph ADD["Add-ons (each tested offline before submitting)"]
+    direction TB
+    S1["Peak-set transformer (128 strongest peaks,<br/>width 384, 4 layers), 3-seed ensemble<br/>+ mass-error term<br/>+ COCONUT pool (720,913 structures)<br/><b>0.250</b>"]
+    S2["+ Library analog score: similarity to train<br/>molecules whose spectra match best<br/><b>0.265</b>"]
+    S3["+ Structure prior: −0.2 synthetic-library-only,<br/>+0.2 COCONUT natural products<br/><b>0.275</b>"]
+    S4["+ PubChem documentation prior<br/>0.1 · log10(1 + PubMed papers)<br/><b>0.286</b>"]
+    S1 --> S2 --> S3 --> S4
+  end
+  subgraph FINAL["Final full model: NK-08"]
+    F2["Top-25 per molecule<br/><b>public 0.286</b><br/>CPU only, 23 min"]
+  end
+  BASE --> ADD --> FINAL
+  style BASE stroke-dasharray: 6 4,fill:none
+  style ADD fill:none
+  style FINAL stroke-width:3px,fill:none
+```
+
+What did not work on this path: a LightGBM re-ranker (learned the candidate's source, not chemistry) and NK-07 (a stronger PubChem prior plus 480k extra PubChem structures: +0.114 offline, 0.262 public). Details: [`group-b/docs/track1_summary.md`](group-b/docs/track1_summary.md).
+
+### Every member's best
 
 | Member | Group | Own approach | Best own model (public) | Score on the public stack |
 |---|---|---|---|---|
