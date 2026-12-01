@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph BASE["Baseline: public multi-stage stack (0.500 → 0.509 public notebook)"]
+    direction TB
+    B1["1. Candidate pool<br/>competition library + COCONUT / LOTUS / NPAtlas<br/>+ PubChem popularity prior<br/>+ 47.7M virtual natural products"]
+    B2["2. Neural scoring<br/>spectrum → fingerprint model<br/>+ learned candidate scorer"]
+    B3["3. Fragment check (MetFrag-lite)"]
+    B4["4. Mass rules + isomer re-ranker"]
+    B5["5. Molecular network over the test set"]
+    B6["6. External MS/MS libraries<br/>(MassBank, GNPS) rank-1 promotion"]
+    B7["7–8. Tail expansion + fragment re-ranker<br/>(ranks 3–25)"]
+    B8["9–10. Adduct-pattern prior (APRIOR v2)<br/>+ one structure per molecule (UNIQ)"]
+    B1 --> B2 --> B3 --> B4 --> B5 --> B6 --> B7 --> B8
+  end
+  subgraph ADD["Add-ons (Charvee)"]
+    direction TB
+    A1["Lossless finishing<br/>drop unscorable guesses (unparseable,<br/>duplicate key, salts, mass-impossible),<br/>refill from earlier snapshots"]
+    A2["E180X: demote synthetic-library<br/>structures (tested in 04: 0.500 → 0.501)"]
+    A3["NPF prior: biosynthetic-family prior<br/>(notebook 08)"]
+  end
+  subgraph FINAL["Final full model: notebooks 07 / 08"]
+    F1["Top-25 per molecule<br/><b>public 0.509</b>"]
+  end
+  BASE --> ADD --> FINAL
+  style BASE stroke-dasharray: 6 4,fill:none
+  style ADD fill:none
+  style FINAL stroke-width:3px,fill:none
